@@ -1,0 +1,30 @@
+{
+  "DESIGN.md": {
+    "before": "8ea0e1f25d1194bb0ed6c94acc887f54fca0fbac41a6af4b3e40d9bc9619e904",
+    "after": "1ca082737ccc439a7609222befd1f288619338b4794be79652bab34e64c9758a"
+  },
+  "README.md": {
+    "before": "98130dffb2533f9a696bd401253c6b5d520d31c5d57e7e806950c857bc0b933e",
+    "after": "b8d96e086d14e4c84817b5406b8828d7adf1bbacffd7164eb0d7bf1b3afca723"
+  },
+  "assets/detail.bundle.js": {
+    "before": "d3b0bd32222c837da1ec614a9d213399a2c3caa6969cfed84ae5582848ef145f",
+    "after": "8528835b3546ba1154e756f0c7eb53caedbfb7fa332dfb851df7f0696987da43"
+  },
+  "cases/dataviz/case.css": {
+    "before": "9b7dddab310bd60f2de6e79307b24ec3e54f8fa6c7a9e38dedbe39e97614d39f",
+    "after": "4c7de9b631c6254a9b801f426fc5cfd2532c3eba585ca54973a58de38e13dfae"
+  },
+  "cases/dataviz/case.js": {
+    "before": "774e0b3b7bcffdd3a4fb7cf04e21aa681ee7537de37608411a454d3445c6b883",
+    "after": "c1d8377227ef8724f49f5076714304943a21eb32c6c2da64f29f29787bc7bc29"
+  },
+  "detail.html": {
+    "before": "b8d1ff6023ae78b16bb23997a7c2c0c3e39a9e66119e35238424a645813bb17c",
+    "after": "dbbbe55639c34a6ef5434e921abafc20a0eb4b56e5e5baa8c873813e0e4a647d"
+  },
+  "SHA256SUMS.json": {
+    "before": "bf54f22da4b0c0bf72374312fb983b5e49c5f39a299c41dacde51be3c032da56",
+    "after": "11bc84cb1509dc0ea6b2dee5a0b3157195a84da2d3350e3bd76781fe808e5784"
+  }
+}

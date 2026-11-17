@@ -1,12 +1,16 @@
 import {zhuozaiProject,renderZhuozaiCase,bindZhuozaiCase} from './cases/zhuozai/case.js';
 import {yanshujuProject,renderYanshujuCase,bindYanshujuCase} from './cases/yanshuju/case.js';
 import {yunongProject,renderYunongCase,bindYunongCase} from './cases/yunong/case.js';
+import {datavizProject,renderDatavizCase,bindDatavizCase} from './cases/dataviz/case.js';
+import {gameuiProject,renderGameuiCase,bindGameuiCase} from './cases/gameui/case.js';
 import {watchMedia,setupImagePreview} from './media.js';
 
 const cases=[
  {project:zhuozaiProject,render:renderZhuozaiCase,bind:bindZhuozaiCase,id:'zhuozai'},
  {project:yanshujuProject,render:renderYanshujuCase,bind:bindYanshujuCase,id:'yanshuju'},
- {project:yunongProject,render:renderYunongCase,bind:bindYunongCase,id:'yunong'}
+ {project:yunongProject,render:renderYunongCase,bind:bindYunongCase,id:'yunong'},
+ {project:datavizProject,render:renderDatavizCase,bind:bindDatavizCase,id:'dataviz'},
+ {project:gameuiProject,render:renderGameuiCase,bind:bindGameuiCase,id:'gameui'}
 ];
 const slug=new URLSearchParams(location.search).get('work');
 const index=cases.findIndex(item=>item.project.slug===slug);
@@ -30,7 +34,7 @@ if(index<0){
  document.title=project.title+' · Design Showcase';
  document.querySelector('meta[name="description"]').content=project.description;
  document.querySelector('#detail-name').textContent=project.title;
- document.querySelector('#detail-count').textContent=String(index+1).padStart(2,'0')+' / 03';
+ document.querySelector('#detail-count').textContent=String(index+1).padStart(2,'0')+' / '+String(cases.length).padStart(2,'0');
  document.querySelector('#project').hidden=false;
  scroller.classList.add('is-'+item.id);
  host.innerHTML=item.render();

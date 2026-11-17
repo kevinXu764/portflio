@@ -1,0 +1,198 @@
+{
+  "DESIGN.md": {
+    "before": "d9bc98619926c08450e9b516cb7fc740a9d3cf39af61ca3cf1e0cd0ae727a4c9",
+    "after": "8ea0e1f25d1194bb0ed6c94acc887f54fca0fbac41a6af4b3e40d9bc9619e904"
+  },
+  "README.md": {
+    "before": "3f980c98e118057a837b670e9976e46e145d10f5afbabe29daca384bb202b916",
+    "after": "98130dffb2533f9a696bd401253c6b5d520d31c5d57e7e806950c857bc0b933e"
+  },
+  "assets/detail.bundle.js": {
+    "before": "20b0b9b2181e8cf96fc7433598c0f47c081485b0975f7a2defb1bf31e31d78f2",
+    "after": "d3b0bd32222c837da1ec614a9d213399a2c3caa6969cfed84ae5582848ef145f"
+  },
+  "cases/dataviz/case.css": {
+    "before": null,
+    "after": "9b7dddab310bd60f2de6e79307b24ec3e54f8fa6c7a9e38dedbe39e97614d39f"
+  },
+  "cases/dataviz/case.js": {
+    "before": null,
+    "after": "774e0b3b7bcffdd3a4fb7cf04e21aa681ee7537de37608411a454d3445c6b883"
+  },
+  "cases/dataviz/media/ceramics-colors.webp": {
+    "before": null,
+    "after": "3bc3e116f691a2203a26c2e93ac2792e87476c6e39da7d04722d0a7713eebfde"
+  },
+  "cases/dataviz/media/ceramics-craft.webp": {
+    "before": null,
+    "after": "d4c214b95d7158e048471f9f45eff47a7768445f452dd0fb2bae759a367cecd7"
+  },
+  "cases/dataviz/media/ceramics-overview.webp": {
+    "before": null,
+    "after": "aea25c9f369b21559b71747ed77e473b03c16e9c677a24d80af909ed0d24c99e"
+  },
+  "cases/dataviz/media/ceramics-patterns.webp": {
+    "before": null,
+    "after": "de0490af4b7376f10d33da3032fea96a0a004fd076c1836e2e5de37ab7525914"
+  },
+  "cases/dataviz/media/civil-full.webp": {
+    "before": null,
+    "after": "f3114a3c9a2d4b3f294ed8550190ff1987a96d3df984dd18ba7ca2a5e4c2f083"
+  },
+  "cases/dataviz/media/civil-hotspots.webp": {
+    "before": null,
+    "after": "b0d8bde1cd079fdd49ca93573fcf7b1b068fa3df17a603acc4dd1f7b1491bbca"
+  },
+  "cases/dataviz/media/civil-overview.webp": {
+    "before": null,
+    "after": "6d54d9d68635f2b89ca79f4bb23e5516b3a3874814175f53028fc06ec27052f4"
+  },
+  "cases/dataviz/media/civil-trends.webp": {
+    "before": null,
+    "after": "eb1ed6ac3233e7ef68fc2f899b95f16bb5e5fe7ff6fb6d515aee659d3852e482"
+  },
+  "cases/dataviz/media/crime-demographics.webp": {
+    "before": null,
+    "after": "b2b34942c6f8e2b52c9f0a57f7263d196b6e97b181cd5210bef90c84d69f89fb"
+  },
+  "cases/dataviz/media/crime-map.webp": {
+    "before": null,
+    "after": "9d32bd7eeba59c90c13e3c87d451604a9e7eb19f1ec866bcd06f1c1d68eb83b8"
+  },
+  "cases/dataviz/media/crime-relations.webp": {
+    "before": null,
+    "after": "d26f6b32d804486b23662575f9b049b5d6eef7c72958da80950080189c3449fc"
+  },
+  "cases/dataviz/media/nanjing-books.webp": {
+    "before": null,
+    "after": "0bb7cae2ea9a9908261596d6883dc0ad21f09baaff4478351a36946862502e7f"
+  },
+  "cases/dataviz/media/nanjing-events.webp": {
+    "before": null,
+    "after": "de2c99712edcc06246fcdc6ff7869edd83d0755e7d447a05709da6a28bba049d"
+  },
+  "cases/dataviz/media/nanjing-people.webp": {
+    "before": null,
+    "after": "d1077a4ad0975f9817b566b296d02e9e7e146a94d716d93e08d0816715f51f19"
+  },
+  "cases/dataviz/media/nanjing-relation-detail.webp": {
+    "before": null,
+    "after": "c6ac16473b76a58d1d775c7c8b9b469fa5f15d1f6f204e26f1952de1f83d6e73"
+  },
+  "cases/dataviz/media/previews/ceramics-colors.webp": {
+    "before": null,
+    "after": "baaa98bcf60f7617048672f02b80eb37e2f4b2552dbf7e7f36938e35c77ec8b4"
+  },
+  "cases/dataviz/media/previews/ceramics-craft.webp": {
+    "before": null,
+    "after": "e7f464107ffa2189ea41d597a48e8f4814329296de99a7b6803fecc57b78d456"
+  },
+  "cases/dataviz/media/previews/ceramics-overview.webp": {
+    "before": null,
+    "after": "942ee3d293d378d2f09db2727df29ada4d884e2889edac264ac6b95d398143d5"
+  },
+  "cases/dataviz/media/previews/ceramics-patterns.webp": {
+    "before": null,
+    "after": "6b106f6a857adbc034b69edaef4b65dfff8a6047d32d4cf381726a614514baca"
+  },
+  "cases/dataviz/media/previews/civil-full.webp": {
+    "before": null,
+    "after": "3922e7a76615a7ab06c496756176aa95a2be372a60f7de9a62e6fdc246f42fc0"
+  },
+  "cases/dataviz/media/previews/civil-hotspots.webp": {
+    "before": null,
+    "after": "3dcf0038733e0ffafdcef75bfbed92173992f94db73c1ea648510f79bc7588f0"
+  },
+  "cases/dataviz/media/previews/civil-overview.webp": {
+    "before": null,
+    "after": "a91fea8ac3294e25a2600350585fd0c641c930cafc35aebcb1db566a34558c9f"
+  },
+  "cases/dataviz/media/previews/civil-trends.webp": {
+    "before": null,
+    "after": "0081f2d052e10f72c1415ff30f96cc503cd023f136bd3a1c65237a0f2dd29bae"
+  },
+  "cases/dataviz/media/previews/crime-demographics.webp": {
+    "before": null,
+    "after": "e4d33eedb9741a6f906d053554b14ff6030cbba40282db1c2405e02904debfb2"
+  },
+  "cases/dataviz/media/previews/crime-map.webp": {
+    "before": null,
+    "after": "ffd4e30b5719d9b9f9af63e4d35fe0b5182048bfefdea73aa4662d3dd55962d5"
+  },
+  "cases/dataviz/media/previews/crime-relations.webp": {
+    "before": null,
+    "after": "b826ef031eb411ce2b51177318899374111e2a64daccfe6437aa6673ae76ae7b"
+  },
+  "cases/dataviz/media/previews/nanjing-books.webp": {
+    "before": null,
+    "after": "16a7492fac213b9f961145294ac50e2685317e75a72cc40eee4cf31cff1cfe4b"
+  },
+  "cases/dataviz/media/previews/nanjing-events.webp": {
+    "before": null,
+    "after": "3218910249ed692a29d0a00140e467fd486bae69863fb15d34b7573aec1512ea"
+  },
+  "cases/dataviz/media/previews/nanjing-people.webp": {
+    "before": null,
+    "after": "19278a92b3869ecd91cbc96fd92534c70d53c280dcbb0bd616fbfadcfc421c93"
+  },
+  "cases/dataviz/media/previews/nanjing-relation-detail.webp": {
+    "before": null,
+    "after": "9a87875a33d881387d9a8cea63516231c76f01d5276da5f616325c97bcb88794"
+  },
+  "cases/dataviz/media/previews/study-compare.webp": {
+    "before": null,
+    "after": "c587e112156baad9f6262d270c3418eb047d803058d313e66e655a4d0bc9afca"
+  },
+  "cases/dataviz/media/previews/study-filter.webp": {
+    "before": null,
+    "after": "a1707b846e1329edb560c7fac2d4f6592b25867a804e8c5e85243fab8d7c354d"
+  },
+  "cases/dataviz/media/previews/study-overview.webp": {
+    "before": null,
+    "after": "929a8218c20c8cdd23e009474cef0cb83857f62896c4f5906313e56ccef40a08"
+  },
+  "cases/dataviz/media/previews/study-workflow.webp": {
+    "before": null,
+    "after": "cd49ce2fb2b61c91625206265fc66fbdab8c4cc6c8399a1582c761b93fc6705a"
+  },
+  "cases/dataviz/media/study-compare.webp": {
+    "before": null,
+    "after": "86c7db7f818897237f76a37b00273944749ff628630bc11b7db0ad67878fb2e8"
+  },
+  "cases/dataviz/media/study-filter.webp": {
+    "before": null,
+    "after": "bbaf7602664d71df6cd9332fd84f5da1a1fe84c9827c50b8884f0bbe9bf746d3"
+  },
+  "cases/dataviz/media/study-overview.webp": {
+    "before": null,
+    "after": "e5c96363798533b4ddc0224e7e25145d65a728bd8f1f872eb9b4663c86172c18"
+  },
+  "cases/dataviz/media/study-workflow.svg": {
+    "before": null,
+    "after": "96c55909afcec00910a1bfadc728bc4fb3c68d490696512beb1c10be917010d4"
+  },
+  "cases/dataviz/sources.json": {
+    "before": null,
+    "after": "0c1e381cd763424d0511f3bedcdff0ee0a9dc28d0ad9de3e0a7d7ec2816ebfa8"
+  },
+  "detail.html": {
+    "before": "7ebb12cc5e0ec400b600b5d5cc735cd9104aa39cab3ce50fc7f5224e08405606",
+    "after": "b8d1ff6023ae78b16bb23997a7c2c0c3e39a9e66119e35238424a645813bb17c"
+  },
+  "detail.js": {
+    "before": "b42f6790a9d0d0607104a62f82b2959b5580023cc880c64fa9d3d0d28ebfefe2",
+    "after": "1c291f051be64d0eca49074cc59d94df7f7969a7cdb108242b4b119a299a17ff"
+  },
+  "index.html": {
+    "before": "8409cc611566bd907b81dc441d6ffb5d259b4dd7d643def24cc4a0a55b8355d6",
+    "after": "823f7109bad310c362bb548eb0d0007ea310966db01f19b95e2fa7720d4a22e2"
+  },
+  "works.js": {
+    "before": "ba8f4470b0dc91d60ae5dac733e91b01e3e1ac5435a04b65cddbddd78a67a95a",
+    "after": "b53d0cfd9d2b82127d0ecb86568f6fb5bd8e29c6ecb22c06401bf27a220d78d4"
+  },
+  "SHA256SUMS.json": {
+    "before": "acbb2d3b631d838a3e9e2b19b0b062df4980f920b9bf5e736d69c579f966005c",
+    "after": "bf54f22da4b0c0bf72374312fb983b5e49c5f39a299c41dacde51be3c032da56"
+  }
+}

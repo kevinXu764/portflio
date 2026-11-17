@@ -1,0 +1,154 @@
+{
+  "study-overview": {
+    "width": 1074,
+    "height": 630,
+    "source": "Frame 12.svg",
+    "imageId": "image0_3_1387",
+    "embeddedPngSha256": "68169060833e552ade8bf2a83ac224c81473b19f0409ed0987e54eb6b0fdbb05"
+  },
+  "study-filter": {
+    "width": 949,
+    "height": 637,
+    "source": "Frame 12.svg",
+    "imageId": "image1_3_1387",
+    "embeddedPngSha256": "9bb3df740431ba5843d1417ce6b247881430b2e695e21e208e573a3273554599"
+  },
+  "study-compare": {
+    "width": 885,
+    "height": 616,
+    "source": "Frame 12.svg",
+    "imageId": "image2_3_1387",
+    "embeddedPngSha256": "63b13d0e3775b4e65aff03e59e73b6056b7b676622cb4c7742ba022458c50776"
+  },
+  "nanjing-books": {
+    "width": 865,
+    "height": 435,
+    "source": "Frame 13.svg",
+    "imageId": "image0_3_1407",
+    "embeddedPngSha256": "ddf134d4c8b8fccb83e0d6a97e15529ab26eb9ffa177b60f7f5beb50fe7f0add"
+  },
+  "nanjing-relation-detail": {
+    "width": 274,
+    "height": 301,
+    "source": "Frame 13.svg",
+    "imageId": "image1_3_1407",
+    "embeddedPngSha256": "e4a4d2b34b02e80be275a2d090faff9e8b947142b4f50a2c7954b23e5c35f6ec"
+  },
+  "nanjing-people": {
+    "width": 1245,
+    "height": 627,
+    "source": "Frame 13.svg",
+    "imageId": "image2_3_1407",
+    "embeddedPngSha256": "73b828e48283b0f1e80df9f25c5e5e83eebaa57bee7bd55ccbd179c724304659"
+  },
+  "nanjing-events": {
+    "width": 1242,
+    "height": 625,
+    "source": "Frame 13.svg",
+    "imageId": "image3_3_1407",
+    "embeddedPngSha256": "b3b0e45b690311f0cd27f0ec157e4db16b333af90f4ca832a79709f106451fd2"
+  },
+  "civil-full": {
+    "width": 3137,
+    "height": 4096,
+    "source": "Frame 14.svg",
+    "imageId": "image0_3_1423",
+    "embeddedPngSha256": "3cb2da8ded77af4cd866cb329240888d4e36fd6004b91e7141280363fe5a610e"
+  },
+  "ceramics-overview": {
+    "width": 1018,
+    "height": 1138,
+    "source": "Frame 15.svg",
+    "imageId": "image0_3_1431",
+    "embeddedPngSha256": "0271ed0e195eaffa031e1e71ef8c3550fd5c2f42ec4e7b2cafb14db57dfeccaf"
+  },
+  "ceramics-colors": {
+    "width": 1836,
+    "height": 1960,
+    "source": "Frame 15.svg",
+    "imageId": "image1_3_1431",
+    "embeddedPngSha256": "c4cc003ac9d27dbe1e1f2e5f5e13f07fd96afa5444e58744f4ccb3d32df6aa9e"
+  },
+  "ceramics-patterns": {
+    "width": 1023,
+    "height": 1703,
+    "source": "Frame 15.svg",
+    "imageId": "image2_3_1431",
+    "embeddedPngSha256": "5e85ab7c26822afe3b1dc3ee90b6c87677e3781d0848100ed43bbbbf0b513296"
+  },
+  "ceramics-craft": {
+    "width": 1830,
+    "height": 855,
+    "source": "Frame 15.svg",
+    "imageId": "image3_3_1431",
+    "embeddedPngSha256": "c933b62ef2e3c86ca5b40383b32d74be8f51ac3ab284fdaeecb5df118233d296"
+  },
+  "crime-relations": {
+    "width": 1827,
+    "height": 881,
+    "source": "Frame 16.svg",
+    "imageId": "image0_3_1442",
+    "embeddedPngSha256": "be545833a2a1661acb49247b27470c3015df0c17df7860f558c95ef0f36f3187"
+  },
+  "crime-map": {
+    "width": 1837,
+    "height": 880,
+    "source": "Frame 16.svg",
+    "imageId": "image1_3_1442",
+    "embeddedPngSha256": "0110151d41787027fc320f245cb2bffd5a87fa79c5238b3fcfc050e3d557106d"
+  },
+  "crime-demographics": {
+    "width": 1832,
+    "height": 821,
+    "source": "Frame 16.svg",
+    "imageId": "image2_3_1442",
+    "embeddedPngSha256": "fa585bb316e739a5fd1e68f936d0c82262743b920ee975a0d5f7d30dd664c7e3"
+  },
+  "civil-overview": {
+    "width": 3010,
+    "height": 1770,
+    "source": "Frame 14.svg",
+    "imageId": "image0_3_1423",
+    "crop": [
+      64,
+      440,
+      3074,
+      2210
+    ]
+  },
+  "civil-trends": {
+    "width": 3010,
+    "height": 973,
+    "source": "Frame 14.svg",
+    "imageId": "image0_3_1423",
+    "crop": [
+      64,
+      2215,
+      3074,
+      3188
+    ]
+  },
+  "civil-hotspots": {
+    "width": 3010,
+    "height": 820,
+    "source": "Frame 14.svg",
+    "imageId": "image0_3_1423",
+    "crop": [
+      64,
+      3200,
+      3074,
+      4020
+    ]
+  },
+  "study-workflow": {
+    "width": 508,
+    "height": 1256,
+    "source": "Frame 12.svg",
+    "viewBox": [
+      390,
+      116,
+      127,
+      314
+    ]
+  }
+}

@@ -1,4 +1,4 @@
-/* Portfolio content: three source projects and three category covers with pending content. */
+/* Portfolio content: five complete entries and one category with pending content. */
 window.CARD_WORKS=Object.freeze([
   {
     "slug": "zhuozai-ai",
@@ -46,34 +46,34 @@ window.CARD_WORKS=Object.freeze([
     ]
   },
   {
-    "slug": "reserved-4",
+    "slug": "data-visualization",
     "title": "数据可视化",
     "en": "DATA VISUALIZATION",
     "category": "数据可视化",
-    "description": "图表、信息图与数据界面作品将在此补充。",
-    "summary": "图表、信息图与数据界面 · 内容待补充",
+    "description": "南京历史人文、国考数据、广彩瓷器、洛杉矶犯罪与考研择校五组可视化作品。",
+    "summary": "关系网络、地理分布与多维数据比较",
     "cover": "assets/data-visualization-sunburst-20261106.webp",
     "color": "#d6d8ce",
     "tags": [
       "数据可视化",
-      "内容待补充"
+      "网页与信息图"
     ],
-    "placeholder": true
+    "placeholder": false
   },
   {
-    "slug": "reserved-5",
+    "slug": "game-ui",
     "title": "游戏 UI",
     "en": "GAME INTERFACE",
     "category": "游戏界面设计",
-    "description": "游戏界面与组件设计作品将在此补充。",
-    "summary": "游戏界面与组件设计 · 内容待补充",
+    "description": "都市二次元与赛博废土两组角色界面方案，包含布局、组件、图标制作和设计过程。",
+    "summary": "角色界面、视觉组件与图标制作",
     "cover": "assets/game-ui-poster-v2-20261106.webp",
     "color": "#cdd6ae",
     "tags": [
       "游戏 UI",
-      "内容待补充"
+      "角色与组件"
     ],
-    "placeholder": true
+    "placeholder": false
   },
   {
     "slug": "reserved-6",
