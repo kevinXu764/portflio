@@ -6,7 +6,7 @@ export const gameuiProject={
   description:'都市二次元与赛博废土两组角色界面方案，包含布局、组件、图标制作和设计过程。'
 };
 const base='cases/gameui/media/';
-const chapters=[['urban','01','都市二次元'],['system','02','布局与组件'],['wasteland','03','赛博废土'],['icons','04','图标制作'],['process','05','设计过程']];
+const chapters=[['urban','01','都市二次元'],['system','02','布局与组件'],['wasteland','03','赛博废土'],['icons','04','图标制作'],['process','05','废土设计过程']];
 const picture=(name,alt,caption,extra='',eager=false)=>{
   const item=sources[name];
   return `<figure class="gu-figure ${extra}">${imageLink({src:base+name+'.'+item.format,alt,width:item.width,height:item.height,className:'gu-image',eager})}<figcaption>${caption}</figcaption></figure>`;
@@ -38,6 +38,8 @@ export function renderGameuiCase(){
       <div class="gu-typography"><div><h3>文字层级</h3><p>标题、说明与装饰文字分别承担信息强调、内容阅读和界面氛围的作用。</p></div>${picture('urban-typography','原设计说明中的 UI 字体：标题文本、描述文本和装饰文本','原方案文字层级 · SVG 矢量元素')}</div>
       <div class="gu-subhead"><div><p class="gu-eyebrow">技能图标</p><h3>从低模到视觉细化</h3></div><p>原方案通过低模确定图标结构，再结合配色、图形处理与 AI 绘制补充细节。</p></div>
       ${iconSequence('urban-wheel','轮胎图标')}${iconSequence('urban-blade','刀刃图标')}
+      <div class="gu-subhead"><div><h3>布局、组件与效果演进</h3></div><p>将布局草图、角色与场景、组件库和最终界面放在一起，展示都市二次元方案的整合过程。</p></div>
+      ${picture('urban-process','都市二次元角色界面的布局草图、角色场景、组件库、图标与最终界面','都市二次元 · 原设计过程文件','gu-process-board')}
     </section>
 
     <section class="gu-section gu-wasteland" id="gu-wasteland" aria-labelledby="gu-wasteland-title">
@@ -63,9 +65,8 @@ export function renderGameuiCase(){
     </section>
 
     <section class="gu-section gu-process" id="gu-process" aria-labelledby="gu-process-title">
-      ${heading('process','05','过程记录 / 两组方案','设计过程与文件整理','保留原素材中的过程画面，将布局草图、组件库、视觉调整与关键词分析作为成品界面的补充。')}
-      <div class="gu-process-block"><div class="gu-subhead"><div><p class="gu-eyebrow">都市二次元</p><h3>布局、组件与效果演进</h3></div><p>过程画面包含布局草图、角色与场景组合、组件库和最终界面，呈现各部分逐步整合的过程。</p></div>${picture('urban-process','都市二次元角色界面的设计过程文件：布局草图、角色场景、组件库、图标过程与最终界面','原设计过程文件展示','gu-process-board')}</div>
-      <div class="gu-process-block"><div class="gu-subhead"><div><p class="gu-eyebrow">赛博废土</p><h3>关键词与视觉元素分析</h3></div><p>从未来科技、废土、城市化、二次元与赛博朋克等关键词中提取图形线索，并对应到界面纹理、按钮与组件。</p></div>${picture('wasteland-mindmap','赛博废土方案的设计脑图：关键词提取、视觉元素定义和橙蓝色彩方向','原方案设计脑图')}</div>
+      ${heading('process','05','方案二 / 赛博废土','设计过程与文件整理','原方案从未来科技、废土和赛博朋克提取线索。电路与网格用作底纹，青色组织信息，橙色标记选中态与战力称号。')}
+      ${picture('wasteland-process','赛博废土设计图例。未来科技、废土和赛博朋克对应电路网格、几何边框和橙青对比。成品从左至右分为装备与符文、人物与战力、角色属性。','赛博废土 · 根据原方案脑图与成品界面整理','gu-process-board')}
     </section>
     <div class="gu-case-end"><span>游戏 UI · 两组角色界面方案</span><a href="#gu-top" data-gu-jump="gu-top">返回顶部 ↑</a></div>
   </div>`;

@@ -3,7 +3,7 @@ import {captures} from './captures.js';
 import {renderMechanism} from './mechanism.js';
 
 export const yanshujuProject={
- number:'02',slug:'yanshuju',title:'研数据',cnTitle:'考研信息探索与择校辅助', // taste-skill-ignore: Existing portfolio project index, retained for route metadata.
+ number:'03',slug:'yanshuju',title:'研数据',cnTitle:'考研信息探索与择校辅助', // taste-skill-ignore: Existing portfolio project index, retained for route metadata.
  category:'数据可视化 · AI 决策辅助',year:'个人毕业设计',role:'个人项目',duration:'毕业设计与后续迭代',
  description:'面向考研学生，提供偏好量表、知识图谱、院校专业浏览和同口径数据比较。',
  challenge:'考研信息分散，费用、学制和培养要求难以在同一处核对。',

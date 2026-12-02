@@ -2,7 +2,7 @@ import {imageLink} from '../../media.js';
 import {captures} from './captures.js';
 
 export const yunongProject = {
-  number: '03', slug: 'yunong', title: '雨浓陪诊', cnTitle: '医疗陪诊服务与三端协作',
+  number: '02', slug: 'yunong', title: '雨浓陪诊', cnTitle: '医疗陪诊服务与三端协作',
   category: '服务设计 · 三端协作', year: '2026', role: '产品与体验方案', duration: 'App + Web',
   description: '医疗陪诊三端方案，包含家属预约、陪诊员接单、服务节点记录与运营管理。',
   challenge: '家属异地预约时，需要确认人员安排、跟踪现场进度，并核对服务时长与费用。',

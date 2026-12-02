@@ -257,5 +257,20 @@
       378
     ],
     "kind": "svg-region-render"
+  },
+  "wasteland-process": {
+    "width": 2304,
+    "height": 1660,
+    "format": "webp",
+    "source": "赛博朋克游戏UI.svg",
+    "kind": "editorial-diagram",
+    "basedOn": [
+      "wasteland-mindmap",
+      "wasteland-interface"
+    ],
+    "sourceImageIds": [
+      "image4_57_100",
+      "image3_57_100"
+    ]
   }
 }

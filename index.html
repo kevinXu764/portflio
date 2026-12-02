@@ -1,31 +1,81 @@
 <!doctype html>
-<html lang="zh-CN">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#f4f3ef"><meta name="description" content="产品与交互作品集：桌崽 AI、研数据、雨浓陪诊、数据可视化与游戏 UI。">
-<title>Design Showcase</title><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css?v=20261105-performance">
-<script defer src="vendor/three.min.js?v=20261105-transmission"></script><script defer src="assets/covers.js?v=20261106-data-sunburst"></script><script defer src="assets/reflections.js"></script><script defer src="works.js?v=20261117-gameui"></script><script defer src="app.js?v=20261106-data-sunburst"></script>
-</head>
-<body>
-<a class="skip-link" href="#works">跳到作品浏览</a>
-<main class="scroll-story" id="story" aria-label="Design Showcase 作品集">
-<span class="overview-anchor" id="overview" aria-hidden="true"></span>
-<div class="gallery" id="gallery">
-<header class="site-header"><a class="site-name" href="#overview" id="home-link">DS<span> / PORTFOLIO</span></a><div class="header-actions"><button id="motion-toggle" type="button" aria-pressed="false">暂停动画</button><a href="#works" id="header-works">作品 <span>↗</span></a></div></header>
-<p class="save-feedback" id="save-feedback" role="status" aria-live="polite" hidden></p>
-<div class="overview-copy" id="overview-copy"><h1 aria-label="Design Showcase"><span>Design</span><span>Showcase</span></h1></div>
-<a class="scroll-cue" href="#works" id="scroll-cue"><span>向下浏览作品</span><span aria-hidden="true">↓</span></a>
-<section class="stage" id="stage" tabindex="0" aria-keyshortcuts="Q W Space" aria-label="三维作品卡片，向下滚动浏览作品">
-<canvas id="scene" aria-label="六张有实体厚度的作品卡片"></canvas>
-<a class="main-card-link" id="main-card-link" href="detail.html?work=zhuozai-ai" draggable="false" aria-label="查看桌崽 AI 详情" hidden></a>
-<p class="scene-status" id="scene-status" role="status">正在载入作品卡片…</p><p class="sr-only" id="work-summary">桌崽 AI：角色交流与桌面陪伴。</p>
-</section>
-<section class="featured-ui" id="featured-ui" role="region" aria-roledescription="轮播图" aria-label="作品浏览" inert>
-<div class="featured-heading"><a class="overview-link" id="back-to-overview" href="#overview">↑ 返回概览</a></div>
-<div class="work-panel"><div class="work-info" aria-live="polite" aria-atomic="true"><p class="work-category" id="work-category"></p><h2 id="work-title">桌崽 AI</h2><p class="work-description" id="work-description"></p><ul class="work-tags" id="work-tags" hidden aria-label="项目分类"></ul><a class="work-link" id="work-link" href="detail.html?work=zhuozai-ai">查看详情 <span aria-hidden="true">↗</span></a><p id="placeholder-note" class="placeholder-note sr-only" hidden>此分类的作品内容待补充。</p></div>
-<nav class="browse-controls" aria-label="切换作品"><button class="browse-arrow" id="previous-work" type="button" aria-label="上一张作品">←</button><div class="work-dots" id="work-dots" aria-label="选择作品"></div><button class="browse-arrow" id="next-work" type="button" aria-label="下一张作品">→</button></nav><p class="browse-hint sr-only" id="browse-hint">左右拖动切换 · 点击卡片查看案例</p></div>
-</section>
-</div><span class="works-anchor" id="works" aria-hidden="true"></span>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#e1dfdc"><title>MY WORK</title><link rel="preload" as="image" href="cover.webp"><link rel="stylesheet" href="gallery.css">
+</head><body>
+<main class="stage" aria-label="MY WORK 软盘作品集">
+  <div class="cover" aria-hidden="true"><img class="empty-box" src="empty.webp" width="1080" height="1920" alt=""><img class="loaded-box" src="cover.webp" fetchpriority="high" width="1080" height="1920" alt=""></div>
+  <div class="reel" tabindex="0" role="region" aria-label="上下滑动浏览五张软盘">
+    <section class="stop intro" id="home">
+      <h1><span>MY WORK</span><svg aria-hidden="true" focusable="false" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+  <defs><path id="block-title" d="M330 338h56v29h-56z M470 338h56v29h-56z M554 338h56v29h-56z M694 338h56v29h-56z M330 367h84v29h-84z M442 367h84v29h-84z M554 367h56v29h-56z M694 367h56v29h-56z M330 396h196v29h-196z M582 396h56v29h-56z M666 396h56v29h-56z M330 425h56v29h-56z M414 425h28v29h-28z M470 425h56v29h-56z M610 425h84v29h-84z M330 454h56v29h-56z M470 454h56v29h-56z M610 454h84v29h-84z M330 483h56v29h-56z M470 483h56v29h-56z M610 483h84v29h-84z M330 512h56v29h-56z M470 512h56v29h-56z M610 512h84v29h-84z M127 592h50v29h-50z M302 592h50v29h-50z M402 592h125v29h-125z M577 592h150v29h-150z M777 592h50v29h-50z M902 592h50v29h-50z M127 621h50v29h-50z M302 621h50v29h-50z M377 621h50v29h-50z M502 621h50v29h-50z M577 621h50v29h-50z M702 621h50v29h-50z M777 621h50v29h-50z M877 621h50v29h-50z M127 650h50v29h-50z M302 650h50v29h-50z M377 650h50v29h-50z M502 650h50v29h-50z M577 650h50v29h-50z M702 650h50v29h-50z M777 650h50v29h-50z M852 650h50v29h-50z M127 679h50v29h-50z M227 679h25v29h-25z M302 679h50v29h-50z M377 679h50v29h-50z M502 679h50v29h-50z M577 679h150v29h-150z M777 679h100v29h-100z M127 708h50v29h-50z M202 708h75v29h-75z M302 708h50v29h-50z M377 708h50v29h-50z M502 708h50v29h-50z M577 708h50v29h-50z M652 708h50v29h-50z M777 708h50v29h-50z M852 708h50v29h-50z M127 737h100v29h-100z M252 737h100v29h-100z M377 737h50v29h-50z M502 737h50v29h-50z M577 737h50v29h-50z M677 737h50v29h-50z M777 737h50v29h-50z M877 737h50v29h-50z M152 766h50v29h-50z M277 766h50v29h-50z M402 766h125v29h-125z M577 766h50v29h-50z M702 766h50v29h-50z M777 766h50v29h-50z M902 766h50v29h-50z"/></defs>
+  <g shape-rendering="crispEdges">
+    <use href="#block-title" x="-3" fill="#d95765"/>
+    <use href="#block-title" x="3" fill="#466dd6"/>
+    <use href="#block-title" fill="#24232a"/>
+  </g>
+ </svg></h1>
+      <button class="hint" type="button" aria-controls="disk-zhuozai-ai">下滑查看<span aria-hidden="true">↓</span></button>
+    </section>
+    <article class="stop card" id="disk-zhuozai-ai" aria-labelledby="zhuozai-ai-title" style="--accent:#68559a">
+      <div class="disk"><img src="disks/zhuozai-ai.webp" width="752" height="736" alt="桌崽 AI 作品软盘"></div>
+      <a class="disk-hit" href="detail.html?work=zhuozai-ai" aria-label="打开桌崽 AI作品详情" tabindex="-1"></a>
+      <div class="caption">
+        <p class="position">01 / 05</p>
+        <h2 id="zhuozai-ai-title">桌崽 AI</h2>
+        <p class="description">AI 角色互动方案，包含文字与视频交流、关系事件、记忆收藏、桌面陪伴和双人剧场。</p>
+        <a class="read-work" href="detail.html?work=zhuozai-ai" aria-label="查看桌崽 AI作品详情">查看作品 <span aria-hidden="true">→</span></a>
+      </div>
+    </article>
+    <article class="stop card" id="disk-yunong" aria-labelledby="yunong-title" style="--accent:#a43b28">
+      <div class="disk"><img src="disks/yunong.webp" width="752" height="736" alt="雨浓陪诊 作品软盘"></div>
+      <a class="disk-hit" href="detail.html?work=yunong" aria-label="打开雨浓陪诊作品详情" tabindex="-1"></a>
+      <div class="caption">
+        <p class="position">02 / 05</p>
+        <h2 id="yunong-title">雨浓陪诊</h2>
+        <p class="description">医疗陪诊三端方案，包含家属预约、陪诊员接单、服务节点记录与运营管理。</p>
+        <a class="read-work" href="detail.html?work=yunong" aria-label="查看雨浓陪诊作品详情">查看作品 <span aria-hidden="true">→</span></a>
+      </div>
+    </article>
+    <article class="stop card" id="disk-yanshuju" aria-labelledby="yanshuju-title" style="--accent:#167263">
+      <div class="disk"><img src="disks/yanshuju.webp" width="752" height="736" alt="研数据 作品软盘"></div>
+      <a class="disk-hit" href="detail.html?work=yanshuju" aria-label="打开研数据作品详情" tabindex="-1"></a>
+      <div class="caption">
+        <p class="position">03 / 05</p>
+        <h2 id="yanshuju-title">研数据</h2>
+        <p class="description">面向考研学生，提供偏好量表、知识图谱、院校专业浏览和同口径数据比较。</p>
+        <a class="read-work" href="detail.html?work=yanshuju" aria-label="查看研数据作品详情">查看作品 <span aria-hidden="true">→</span></a>
+      </div>
+    </article>
+    <article class="stop card" id="disk-data-visualization" aria-labelledby="data-visualization-title" style="--accent:#b33d41">
+      <div class="disk"><img src="disks/data-visualization.webp" width="752" height="736" alt="数据可视化 作品软盘"></div>
+      <a class="disk-hit" href="detail.html?work=data-visualization" aria-label="打开数据可视化作品详情" tabindex="-1"></a>
+      <div class="caption">
+        <p class="position">04 / 05</p>
+        <h2 id="data-visualization-title">数据可视化</h2>
+        <p class="description">南京历史人文、国考数据、广彩瓷器、洛杉矶犯罪与考研择校五组可视化作品。</p>
+        <a class="read-work" href="detail.html?work=data-visualization" aria-label="查看数据可视化作品详情">查看作品 <span aria-hidden="true">→</span></a>
+      </div>
+    </article>
+    <article class="stop card" id="disk-game-ui" aria-labelledby="game-ui-title" style="--accent:#735897">
+      <div class="disk"><img src="disks/game-ui.webp" width="752" height="736" alt="游戏 UI 作品软盘"></div>
+      <a class="disk-hit" href="detail.html?work=game-ui" aria-label="打开游戏 UI作品详情" tabindex="-1"></a>
+      <div class="caption">
+        <p class="position">05 / 05</p>
+        <h2 id="game-ui-title">游戏 UI</h2>
+        <p class="description">都市二次元与赛博废土两组角色界面方案，包含布局、组件、图标制作和设计过程。</p>
+        <a class="read-work" href="detail.html?work=game-ui" aria-label="查看游戏 UI作品详情">查看作品 <span aria-hidden="true">→</span></a>
+      </div>
+    </article>
+  </div>
+  <div id="reader-layer" hidden></div>
 </main>
-<noscript><p class="no-script">当前浏览器未启用 JavaScript，请启用后浏览作品。</p></noscript>
+<script src="three.min.js"></script>
+<script src="works.js"></script>
+<script src="assets/textures.js"></script>
+<script src="model.js"></script>
+<script src="lens.js"></script>
+<script src="motion.js"></script>
+<script src="gallery.js"></script>
+<script src="reader-route.js"></script>
 </body></html>
