@@ -38,27 +38,42 @@ let glide = null;
 let drag = null;
 let suppressClick = false;
 
+// Keep the last cover pose through the first frames of the scroll transition.
+let idleStart=0, idleLift=0, idleTick=0;
+const easeIdle=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)schedulePaint()});
 function paint(now){
+  clearTimeout(idleTick);
   frame=0;
   const height=reel.getBoundingClientRect().height;
+  let precise=null;
   if (glide) {
     const t = reduceMotion.matches ? 1 : Math.max(0, Math.min(1, (now - glide.start) / glide.duration));
     // Hermite interpolation carries release velocity into the glide and ends at rest.
     const eased = t*t*(3-2*t) + glide.slope*t*(1-t)*(1-t);
-    reel.scrollTop = (glide.from + (glide.to - glide.from) * eased) * height;
+    precise=glide.from+(glide.to-glide.from)*eased;
+    reel.scrollTop=precise*height;
     if (t === 1) {
       glide = null;
       reel.classList.remove('controlled');
     }
   }
-  const target=scrollProgress(height);
+  const target=precise ?? scrollProgress(height);
   const progress=Math.max(0,target);
   const exit=Math.min(1,progress);
   hint.style.opacity=Math.max(0,1-exit*7);
   hint.inert=exit>.17;
   stage.style.setProperty('--wall-grain',motion? .7+exit*.3 : exit);
+  document.getElementById('counter').textContent=progress<.5?'D / 05':String(Math.round(progress)).padStart(2,'0')+' / 05';
   if(motion){
-    motion.draw(progress);
+    const resting=progress===0 && !document.hidden && !reel.inert && !glide && !drag;
+    if(resting && !reduceMotion.matches){
+      if(!idleStart)idleStart=now;
+      const phase=((now-idleStart)%5000)/5000;
+      idleLift=easeIdle((phase-.13)/.24)*(1-easeIdle((phase-.48)/.30));
+      idleTick=setTimeout(schedulePaint,40);
+    }else if(progress>=.32){idleStart=0;idleLift=0;}
+    motion.draw(progress,idleLift);
     stage.classList.add('live');
   }else{
     stage.classList.toggle('fallback-moving',exit>0);
@@ -69,15 +84,11 @@ function paint(now){
   }
   disks.forEach((disk,i)=>{
     const distance=i+1-progress;
-    if(!motion){
-      disk.style.setProperty('--disk-brightness',1 - .38*diskShade(progress,i));
-      const ahead=Math.min(1,Math.max(0,distance));
-      const third=Math.min(1,Math.max(0,distance-1));
-      disk.style.setProperty('--disk-x',(ahead*.235+third*.03)*reel.clientWidth+'px');
-      disk.style.setProperty('--disk-y',(-ahead*.57-third*.66)*height+'px');
-      disk.style.setProperty('--zoom',1-ahead*.30-third*.14);
-      disk.style.opacity=Math.min(1,exit*2);
-    }
+    const L=layout4(stage.clientWidth,stage.clientHeight),rects=L.slots;
+    const nearestSlot=i+1-Math.round(progress);
+    function setRect(el,r,offset){el.style.left=(r[0]*100)+'%';el.style.top=((r[1]-offset)*100)+'%';el.style.width=(r[2]*100)+'%';el.style.height=(r[2]*stage.clientWidth*1.02)+'px';}
+    if(nearestSlot>=0&&nearestSlot<3)setRect(diskHits[i],rects[nearestSlot],nearestSlot);
+    if(!motion){const rel=i+1-progress;setRect(disk,rackSlot(L,rel),rel);disk.style.opacity=Math.min(1,exit*2);disk.style.visibility=(rel<-.8||rel>2.7)?'hidden':'visible';}
     // Only settled, visible disk faces are tap targets. Positions mirror the three
     // gallery slots, expressed relative to this disk's own scroll section.
     const nearest=Math.round(progress);
@@ -93,7 +104,8 @@ function paint(now){
     fallbackLens ||= createFallbackLens(stage,disks);
     fallbackLens?.draw(progress);
   }
-  if(glide)frame=requestAnimationFrame(paint);
+  const ticket=document.querySelector('.contact-ticket'),open=easeIdle((progress-4.32)/.68);ticket.style.setProperty('--open',open);ticket.inert=open<.996;ticket.setAttribute('aria-hidden',String(open<.996));
+  if(glide)schedulePaint();
 }
 function schedulePaint(){
   if(!frame)frame=requestAnimationFrame(paint);
@@ -112,7 +124,7 @@ function goToStop(index, releaseVelocity = null){
       ? 850 + 180 * Math.min(1, distance)
       : 320 + 330 * Math.min(1, distance);
     const slope = releaseVelocity === null ? 0
-      : Math.min(2.8, Math.max(.65, releaseVelocity * duration / (to-from)));
+      : Math.min(2.8, Math.max(0, releaseVelocity * duration / (to-from)));
     glide = {from, to, slope, start:performance.now(), duration};
   }
   schedulePaint();
@@ -154,6 +166,7 @@ function releaseDrag(event) {
   if (!drag || (event.pointerId !== undefined && event.pointerId !== drag.id)) return;
   const {id, start, moved, interrupted, height, velocity, time} = drag;
   drag = null;
+  schedulePaint();
   reel.classList.remove('dragging');
   if (reel.hasPointerCapture(id)) reel.releasePointerCapture(id);
   const current = scrollProgress();

@@ -165,16 +165,19 @@ export function setupImagePreview(root) {
     const mid = points.length > 1 ? {x: (points[0].x + points[1].x) / 2, y: (points[0].y + points[1].y) / 2} : points[0];
     gesture = {mid, distance: points.length > 1 ? distance(points[0], points[1]) : 0, scale, x: offsetX, y: offsetY, moved: points.length > 1};
   };
-  root.addEventListener('click', event => {
-    const link = event.target.closest('[data-image-preview]');
-    if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    if (typeof dialog.showModal !== 'function') return; // ordinary same-tab image link as fallback
-    event.preventDefault(); trigger = link;
-    const alt = link.querySelector('img').alt;
-    content.innerHTML = `<div class="image-preview-figure media-image" data-image-state="loading" aria-busy="true"><img src="${escape(previewPath(link.getAttribute('href')))}" data-full-src="${escape(link.getAttribute('href'))}" data-image-resolution="preview" alt="${escape(alt)}" draggable="false"><span class="media-status" aria-hidden="true"><span class="media-spinner"></span><span class="media-label">图片加载中</span></span></div>`;
+  const open = (src, alt = '', opener) => {
+    if (typeof dialog.showModal !== 'function' || dialog.open) return false;
+    trigger = opener;
+    content.innerHTML = `<div class="image-preview-figure media-image" data-image-state="loading" aria-busy="true"><img src="${escape(previewPath(src))}" data-full-src="${escape(src)}" data-image-resolution="preview" alt="${escape(alt)}" draggable="false"><span class="media-status" aria-hidden="true"><span class="media-spinner"></span><span class="media-label">图片加载中</span></span></div>`;
     image = content.querySelector('img'); ignoreClickUntil = touchZoomAt = 0;
     reset(); dialog.showModal(); render();
     image.addEventListener('load', render); track(image); upgrade(image, 'high');
+    return true;
+  };
+  root?.addEventListener('click', event => {
+    const link = event.target.closest('[data-image-preview]');
+    if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    if (open(link.href, link.querySelector('img')?.alt, link)) event.preventDefault();
   });
   // Keep zoom within the image; do not change viewport metadata or the reader's page zoom.
   dialog.addEventListener('wheel', event => {
@@ -261,4 +264,5 @@ export function setupImagePreview(root) {
   dialog.addEventListener('close', () => {if (!dialog.open) {clearPreview(); trigger?.focus({preventScroll: true})}});
   window.addEventListener('resize', () => {if (dialog.open) {reset(); render()}});
   window.addEventListener('hashchange', close);
+  return {open, close, dialog};
 }

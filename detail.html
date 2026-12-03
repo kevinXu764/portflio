@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>作品详情 · MY WORK</title>
-<style>html{background:#e1dfdc}</style></head><body><script src="works.js"></script><script>
+<style>html{background:#adb397}</style></head><body><script src="works.js"></script><script>
 const slug=new URLSearchParams(location.search).get('work');
 const work=works.find(item=>item.slug===slug);
 location.replace(work?'index.html#work-'+work.slug:'reader.html');

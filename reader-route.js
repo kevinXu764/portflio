@@ -1,6 +1,6 @@
 // The gallery stays mounted under the reader, including its camera and scroll position.
 const readerLayer=document.getElementById('reader-layer');
-let readerFrame=null, reading='', closingTimer=0, returnSlug='';
+let readerFrame=null, reading='', closingTimer=0;
 const findWork=slug=>works.find(work=>work.slug===slug);
 
 function placeDisk(slug){
@@ -30,7 +30,7 @@ function showReader(work){
 }
 function hideReader(slug){
   placeDisk(slug);
-  if(!readerFrame)return;
+  if(!readerFrame || !reading)return;
   reading='';
   readerLayer.classList.add('leaving');
   clearTimeout(closingTimer);
@@ -48,12 +48,8 @@ function syncRoute(){
   const hash=location.hash;
   const work=findWork(hash.replace(/^#work-/,''));
   if(work){showReader(work);return;}
-  const slug=returnSlug || hash.replace(/^#disk-/,'') || reading;
-  returnSlug='';
-  if(findWork(slug)){
-    if(hash!=='#disk-'+slug)history.replaceState(null,'','#disk-'+slug);
-    hideReader(slug);
-  }
+  const slug=hash.startsWith('#disk-') ? hash.slice(6) : reading;
+  if(findWork(slug))hideReader(slug);
 }
 function openWork(slug){
   const work=findWork(slug);
@@ -75,9 +71,10 @@ window.addEventListener('message',event=>{
   if(!readerFrame || event.source!==readerFrame.contentWindow || data?.channel!=='portfolio-reader' || !findWork(data.slug))return;
   if(data.action==='open')openWork(data.slug);
   if(data.action==='return' && data.slug===reading){
-    returnSlug=reading;
-    if(history.state?.fromGallery)history.back();
-    else{history.replaceState(null,'','#disk-'+reading);syncRoute();}
+    const slug=reading;
+    hideReader(slug);
+    try { history.replaceState(null,'','#disk-'+slug); }
+    catch { location.replace('#disk-'+slug); }
   }
 });
 window.addEventListener('hashchange',syncRoute);

@@ -1,24 +1,22 @@
 <!doctype html>
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#e1dfdc"><title>MY WORK</title><link rel="preload" as="image" href="cover.webp"><link rel="stylesheet" href="gallery.css">
-</head><body>
-<main class="stage" aria-label="MY WORK 软盘作品集">
-  <div class="cover" aria-hidden="true"><img class="empty-box" src="empty.webp" width="1080" height="1920" alt=""><img class="loaded-box" src="cover.webp" fetchpriority="high" width="1080" height="1920" alt=""></div>
+<style>
+html.booting,html.booting body{background:#020403!important;margin:0}.booting .chassis{visibility:hidden!important}.stage:not(.live):not(.fallback-moving) .disk{visibility:hidden!important}#power-on{margin:0;position:fixed;inset:0;z-index:10000;display:grid;place-items:center;background:#020403;color:#89fca0;font:18px/1.25 DiskPixel,ui-monospace,monospace;overflow:hidden}#power-on[hidden]{display:none}.boot-unit{width:min(76vw,340px);text-shadow:0 0 8px #6bff8c55}.boot-row{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:13px}.boot-row output{font:16px/1 monospace;font-variant-numeric:tabular-nums}.boot-meter{display:grid;grid-template-columns:repeat(24,1fr);gap:3px;padding:4px;border:1px solid #528d5c}.boot-meter i{height:15px;background:#112618}.boot-meter i.on{background:#83f79a;box-shadow:0 0 5px #6cff8c33}#power-on.ignite{background:transparent;animation:boot-off .58s both}#power-on.ignite .boot-unit{visibility:hidden}#power-on.ignite:before{content:'';position:absolute;inset:0;background:#eefff3;animation:boot-beam .58s both} @keyframes boot-off{0%,36%{background:#020403}76%,100%{background:transparent}}@keyframes boot-beam{0%{transform:scale(.025,.003);opacity:.6}30%{transform:scale(.92,.005);opacity:.95}64%{transform:scale(1,1);opacity:.79}100%{transform:scale(1,1);opacity:0}}@media(prefers-reduced-motion:reduce){#power-on.ignite{animation:none}#power-on.ignite:before{display:none}}
+.intro-copy h1.pixel-logo{font-size:1rem;display:grid;width:min(37cqw,62cqh);gap:min(1.6cqw,2.3cqh);margin:2.5cqh 0 2.6cqh}.pixel-logo svg{display:block;width:100%;height:auto;overflow:visible}.pixel-logo .my{width:52%}.ticket-line small.contact-name{font-size:17px;color:#2d4636}.contact-ticket:not([inert]){pointer-events:auto;user-select:text}.ticket-main dd a{color:inherit;text-decoration:underline;text-underline-offset:2px}.ticket-main dd{min-width:0}@container(max-aspect-ratio:109/100){.intro-copy h1.pixel-logo{width:min(84cqw,55cqh);grid-template-columns:1fr 2fr;gap:3.3cqw;align-items:end;margin:2cqh 0}.pixel-logo .my{width:100%}}
+</style>
+<script>document.documentElement.classList.add('booting');</script><meta name="theme-color" content="#020403"><title>MY WORK</title><link rel="icon" href="data:,"><link rel="preload" as="image" href="poster.png"><link rel="preload" as="font" href="assets/ark-pixel-12-zh-hans.woff2" type="font/woff2" crossorigin><link rel="stylesheet" href="face.css">
+<style>.disk .index-sticker{position:absolute;left:10%;width:79%;top:82%;height:11.5%;background:var(--paper);color:var(--mark);pointer-events:none}.index-sticker b{position:absolute;left:3%;top:20%;height:60%;width:calc(var(--bars)*2.55%);background:repeating-linear-gradient(90deg,currentColor 0 60%,transparent 60% 100%);background-size:calc(100% / var(--bars)) 100%}.index-sticker::before,.index-sticker::after{content:'';position:absolute;background:currentColor}.index-sticker::before{right:3%;top:48%;width:5%;height:5%}.index-sticker::after{right:5%;top:36%;width:1%;height:30%}</style></head><body><div id="power-on" hidden role="status" aria-label="正在加载作品集"><div class="boot-unit"><div class="boot-row"><strong>加载中</strong><output aria-hidden="true">0%</output></div><div class="boot-meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>
+<script>(()=>{const root=document.documentElement,overlay=document.querySelector('#power-on'),num=overlay.querySelector('output'),blocks=[...overlay.querySelectorAll('i')],reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;overlay.hidden=false;let start=null,last=-1,finished=false;function tick(now){if(start===null)start=now;const elapsed=now-start,stage=document.querySelector('.stage'),poster=document.querySelector('.loaded-box');const ready=stage?.classList.contains('live')||(document.readyState!=='loading'&&poster?.complete&&poster.naturalWidth>0);const progress=Math.min(ready||elapsed>6500?100:96,Math.floor(elapsed/20));if(last!==progress){last=progress;num.textContent=progress+'%';blocks.forEach((b,i)=>b.classList.toggle('on',i<Math.floor(progress*24/100)));}if(progress<100){requestAnimationFrame(tick);return}if(finished)return;finished=true;setTimeout(()=>{root.classList.remove('booting');document.querySelector('meta[name=theme-color]').content='#adb397';overlay.classList.add('ignite');setTimeout(()=>overlay.remove(),reduce?0:590)},95)}requestAnimationFrame(tick)})();</script>
+<div class="chassis"><div class="plate" aria-hidden="true"><span><b>D/05</b> DISK ARCHIVE</span><span><i class="led"></i>ONLINE <em> ／ 2HD</em></span></div><main class="stage" aria-label="MY WORK 软盘作品集">
+  <div class="cover" aria-hidden="true"><img class="empty-box" src="poster.png" width="1080" height="1920" alt=""><img class="loaded-box" src="poster.png" fetchpriority="high" width="1080" height="1920" alt=""></div>
   <div class="reel" tabindex="0" role="region" aria-label="上下滑动浏览五张软盘">
     <section class="stop intro" id="home">
-      <h1><span>MY WORK</span><svg aria-hidden="true" focusable="false" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
-  <defs><path id="block-title" d="M330 338h56v29h-56z M470 338h56v29h-56z M554 338h56v29h-56z M694 338h56v29h-56z M330 367h84v29h-84z M442 367h84v29h-84z M554 367h56v29h-56z M694 367h56v29h-56z M330 396h196v29h-196z M582 396h56v29h-56z M666 396h56v29h-56z M330 425h56v29h-56z M414 425h28v29h-28z M470 425h56v29h-56z M610 425h84v29h-84z M330 454h56v29h-56z M470 454h56v29h-56z M610 454h84v29h-84z M330 483h56v29h-56z M470 483h56v29h-56z M610 483h84v29h-84z M330 512h56v29h-56z M470 512h56v29h-56z M610 512h84v29h-84z M127 592h50v29h-50z M302 592h50v29h-50z M402 592h125v29h-125z M577 592h150v29h-150z M777 592h50v29h-50z M902 592h50v29h-50z M127 621h50v29h-50z M302 621h50v29h-50z M377 621h50v29h-50z M502 621h50v29h-50z M577 621h50v29h-50z M702 621h50v29h-50z M777 621h50v29h-50z M877 621h50v29h-50z M127 650h50v29h-50z M302 650h50v29h-50z M377 650h50v29h-50z M502 650h50v29h-50z M577 650h50v29h-50z M702 650h50v29h-50z M777 650h50v29h-50z M852 650h50v29h-50z M127 679h50v29h-50z M227 679h25v29h-25z M302 679h50v29h-50z M377 679h50v29h-50z M502 679h50v29h-50z M577 679h150v29h-150z M777 679h100v29h-100z M127 708h50v29h-50z M202 708h75v29h-75z M302 708h50v29h-50z M377 708h50v29h-50z M502 708h50v29h-50z M577 708h50v29h-50z M652 708h50v29h-50z M777 708h50v29h-50z M852 708h50v29h-50z M127 737h100v29h-100z M252 737h100v29h-100z M377 737h50v29h-50z M502 737h50v29h-50z M577 737h50v29h-50z M677 737h50v29h-50z M777 737h50v29h-50z M877 737h50v29h-50z M152 766h50v29h-50z M277 766h50v29h-50z M402 766h125v29h-125z M577 766h50v29h-50z M702 766h50v29h-50z M777 766h50v29h-50z M902 766h50v29h-50z"/></defs>
-  <g shape-rendering="crispEdges">
-    <use href="#block-title" x="-3" fill="#d95765"/>
-    <use href="#block-title" x="3" fill="#466dd6"/>
-    <use href="#block-title" fill="#24232a"/>
-  </g>
- </svg></h1>
+      <div class="intro-copy"><div class="code" aria-hidden="true">CAT. NO. 004</div><h1 class="pixel-logo" aria-label="MY WORK"><svg class="my" viewBox="320 336 440 208" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><defs><path id="px-my" d="M330 338h56v29h-56z M470 338h56v29h-56z M554 338h56v29h-56z M694 338h56v29h-56z M330 367h84v29h-84z M442 367h84v29h-84z M554 367h56v29h-56z M694 367h56v29h-56z M330 396h196v29h-196z M582 396h56v29h-56z M666 396h56v29h-56z M330 425h56v29h-56z M414 425h28v29h-28z M470 425h56v29h-56z M610 425h84v29h-84z M330 454h56v29h-56z M470 454h56v29h-56z M610 454h84v29h-84z M330 483h56v29h-56z M470 483h56v29h-56z M610 483h84v29h-84z M330 512h56v29h-56z M470 512h56v29h-56z M610 512h84v29h-84z"/></defs><use href="#px-my" x="-7" fill="#d94443"/><use href="#px-my" x="7" fill="#3888dc"/><use href="#px-my" fill="#21392e"/></svg><svg class="work" viewBox="117 590 845 208" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><defs><path id="px-work" d="M127 592h50v29h-50z M302 592h50v29h-50z M402 592h125v29h-125z M577 592h150v29h-150z M777 592h50v29h-50z M902 592h50v29h-50z M127 621h50v29h-50z M302 621h50v29h-50z M377 621h50v29h-50z M502 621h50v29h-50z M577 621h50v29h-50z M702 621h50v29h-50z M777 621h50v29h-50z M877 621h50v29h-50z M127 650h50v29h-50z M302 650h50v29h-50z M377 650h50v29h-50z M502 650h50v29h-50z M577 650h50v29h-50z M702 650h50v29h-50z M777 650h50v29h-50z M852 650h50v29h-50z M127 679h50v29h-50z M227 679h25v29h-25z M302 679h50v29h-50z M377 679h50v29h-50z M502 679h50v29h-50z M577 679h150v29h-150z M777 679h100v29h-100z M127 708h50v29h-50z M202 708h75v29h-75z M302 708h50v29h-50z M377 708h50v29h-50z M502 708h50v29h-50z M577 708h50v29h-50z M652 708h50v29h-50z M777 708h50v29h-50z M852 708h50v29h-50z M127 737h100v29h-100z M252 737h100v29h-100z M377 737h50v29h-50z M502 737h50v29h-50z M577 737h50v29h-50z M677 737h50v29h-50z M777 737h50v29h-50z M877 737h50v29h-50z M152 766h50v29h-50z M277 766h50v29h-50z M402 766h125v29h-125z M577 766h50v29h-50z M702 766h50v29h-50z M777 766h50v29h-50z M902 766h50v29h-50z"/></defs><use href="#px-work" x="-7" fill="#d94443"/><use href="#px-work" x="7" fill="#3888dc"/><use href="#px-work" fill="#21392e"/></svg></h1><div class="scope" aria-hidden="true">3.5 INCH  /  MF2-HD</div></div>
       <button class="hint" type="button" aria-controls="disk-zhuozai-ai">下滑查看<span aria-hidden="true">↓</span></button>
     </section>
     <article class="stop card" id="disk-zhuozai-ai" aria-labelledby="zhuozai-ai-title" style="--accent:#68559a">
-      <div class="disk"><img src="disks/zhuozai-ai.webp" width="752" height="736" alt="桌崽 AI 作品软盘"></div>
+      <div class="disk" style="--paper:#855bd0;--mark:#f4ebd5;--bars:1"><img src="disks/zhuozai-ai.webp" width="752" height="736" alt="桌崽 AI 作品软盘"><img class="fallback-cover" src="assets/zhuozai-ai-cover.webp" alt=""><i class="index-sticker" aria-hidden="true"><b></b></i></div>
       <a class="disk-hit" href="detail.html?work=zhuozai-ai" aria-label="打开桌崽 AI作品详情" tabindex="-1"></a>
       <div class="caption">
         <p class="position">01 / 05</p>
@@ -28,7 +26,7 @@
       </div>
     </article>
     <article class="stop card" id="disk-yunong" aria-labelledby="yunong-title" style="--accent:#a43b28">
-      <div class="disk"><img src="disks/yunong.webp" width="752" height="736" alt="雨浓陪诊 作品软盘"></div>
+      <div class="disk" style="--paper:#8fcfba;--mark:#203c36;--bars:2"><img src="disks/yunong.webp" width="752" height="736" alt="雨浓陪诊 作品软盘"><img class="fallback-cover" src="assets/yunong-cover.webp" alt=""><i class="index-sticker" aria-hidden="true"><b></b></i></div>
       <a class="disk-hit" href="detail.html?work=yunong" aria-label="打开雨浓陪诊作品详情" tabindex="-1"></a>
       <div class="caption">
         <p class="position">02 / 05</p>
@@ -38,7 +36,7 @@
       </div>
     </article>
     <article class="stop card" id="disk-yanshuju" aria-labelledby="yanshuju-title" style="--accent:#167263">
-      <div class="disk"><img src="disks/yanshuju.webp" width="752" height="736" alt="研数据 作品软盘"></div>
+      <div class="disk" style="--paper:#ff9365;--mark:#492b32;--bars:3"><img src="disks/yanshuju.webp" width="752" height="736" alt="研数据 作品软盘"><img class="fallback-cover" src="assets/yanshuju-cover.webp" alt=""><i class="index-sticker" aria-hidden="true"><b></b></i></div>
       <a class="disk-hit" href="detail.html?work=yanshuju" aria-label="打开研数据作品详情" tabindex="-1"></a>
       <div class="caption">
         <p class="position">03 / 05</p>
@@ -48,7 +46,7 @@
       </div>
     </article>
     <article class="stop card" id="disk-data-visualization" aria-labelledby="data-visualization-title" style="--accent:#b33d41">
-      <div class="disk"><img src="disks/data-visualization.webp" width="752" height="736" alt="数据可视化 作品软盘"></div>
+      <div class="disk" style="--paper:#4159a6;--mark:#e8edff;--bars:4"><img src="disks/data-visualization.webp" width="752" height="736" alt="数据可视化 作品软盘"><img class="fallback-cover" src="assets/data-visualization-sunburst-20261106.webp" alt=""><i class="index-sticker" aria-hidden="true"><b></b></i></div>
       <a class="disk-hit" href="detail.html?work=data-visualization" aria-label="打开数据可视化作品详情" tabindex="-1"></a>
       <div class="caption">
         <p class="position">04 / 05</p>
@@ -58,7 +56,7 @@
       </div>
     </article>
     <article class="stop card" id="disk-game-ui" aria-labelledby="game-ui-title" style="--accent:#735897">
-      <div class="disk"><img src="disks/game-ui.webp" width="752" height="736" alt="游戏 UI 作品软盘"></div>
+      <div class="disk" style="--paper:#ecdc61;--mark:#29343d;--bars:5"><img src="disks/game-ui.webp" width="752" height="736" alt="游戏 UI 作品软盘"><img class="fallback-cover" src="assets/game-ui-poster-v2-20261106.webp" alt=""><i class="index-sticker" aria-hidden="true"><b></b></i></div>
       <a class="disk-hit" href="detail.html?work=game-ui" aria-label="打开游戏 UI作品详情" tabindex="-1"></a>
       <div class="caption">
         <p class="position">05 / 05</p>
@@ -68,14 +66,14 @@
       </div>
     </article>
   </div>
-  <div id="reader-layer" hidden></div>
-</main>
-<script src="three.min.js"></script>
+  <aside class="contact-ticket" aria-label="ke_vin 的联系方式" aria-hidden="true" inert><div class="ticket-index" aria-hidden="true">D/05<br><b>END</b></div><div class="ticket-main"><div class="ticket-line"><h2>联系方式</h2><small class="contact-name">ke_vin</small></div><dl><dt>电话</dt><dd><a href="tel:15216648689">15216648689</a></dd><dt>邮箱</dt><dd><a href="mailto:2592887566@qq.com">2592887566@qq.com</a></dd><dt>微信</dt><dd>aquan_928</dd></dl></div></aside>
+  <div class="register" aria-hidden="true"></div><div class="stamp" aria-hidden="true" id="counter">D / 05</div><div id="reader-layer" hidden></div>
+</main><div class="rail" aria-hidden="true"><i></i><span class="ticks"></span><span>3.5″ ／ 1.44 MB</span><span class="ticks"></span><i></i></div></div><script src="three.min.js"></script>
 <script src="works.js"></script>
-<script src="assets/textures.js"></script>
-<script src="model.js"></script>
-<script src="lens.js"></script>
-<script src="motion.js"></script>
+<script src="hardware.js?v=labels4"></script>
+<script>if(location.protocol==='file:')document.write('<script src="file-covers.js"><\/script>');</script>
+<script src="optical.js"></script>
 <script src="gallery.js"></script>
+<script src="gallery-preview.js"></script>
 <script src="reader-route.js"></script>
 </body></html>

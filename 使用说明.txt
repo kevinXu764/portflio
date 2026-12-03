@@ -1,4 +1,3 @@
-﻿打开作品集.cmd 或 index.html 可在本机浏览。
-手机预览时，通过静态 HTTP 服务打开同一目录的 index.html。
-首页上下滑动或使用滚轮切换软盘。点击盘面进入详情，点击案例图片可查看原图。
-前三张独立封面在 assets 下，文件名以 -cover.webp 结尾。
+静态部署：将本目录文件和子目录原样上传。index.html 是入口，不需要构建或 CDN。
+cases/ 存放作品图片、视频及缩略图，assets/ 存放封面和像素字体。只有双击预览时会加载 file-covers.js，以兼容浏览器的本地纹理限制。
+联系方式在 index.html 的 contact-ticket 中，发布前请替换示例信息。
