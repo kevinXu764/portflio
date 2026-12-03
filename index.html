@@ -74,6 +74,17 @@ html.booting,html.booting body{background:#020403!important;margin:0}.booting .c
 <script>if(location.protocol==='file:')document.write('<script src="file-covers.js"><\/script>');</script>
 <script src="optical.js"></script>
 <script src="gallery.js"></script>
-<script src="gallery-preview.js"></script>
-<script src="reader-route.js"></script>
+<template id="reader-template"><svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute"><filter filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse" id="reader-lens" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%"><feImage x="0" y="0" width="100%" height="100%" preserveAspectRatio="none" result="map"/><feDisplacementMap in="SourceGraphic" in2="map" scale="6" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+<div class="lens-frame"><header class="detail-toolbar"><a id="back-to-gallery" target="_top" href="index.html#works">← 返回软盘</a><span id="detail-name">作品详情</span><span id="detail-count"></span></header><div class="reader-glass"><main class="detail-view" id="detail-view" tabindex="-1" aria-label="作品详情">
+<div class="detail-toolbar toolbar-space" aria-hidden="true"></div>
+<div class="case-frame" id="project" hidden>
+<article id="case-content" aria-label="设计案例"></article>
+<nav class="project-pagination" aria-label="其他作品"><a id="previous-project"><small>← 上一个作品</small><strong></strong></a><a id="next-project"><small>下一个作品 →</small><strong></strong></a></nav>
+<footer class="detail-footer"><span>Design Showcase</span><a target="_top" href="index.html#works">返回全部作品 ↗</a></footer>
+</div>
+<section class="not-found" id="not-found" hidden><p>作品详情</p><h1>暂时没有这件作品的详情。</h1><a target="_top" href="index.html#works">返回作品列表 ↗</a></section>
+
+</main></div></div>
+</template><script src="reader-component.js"></script>
+<script src="reader-route.js?v=single-document"></script>
 </body></html>
