@@ -636,3 +636,13 @@ a,button{font:inherit;color:inherit}a{text-decoration:none}button{-webkit-tap-hi
 .reader-page{--ui-sans:DiskPixel,sans-serif;--ui-mono:DiskPixel,monospace}.reader-page,.lens-frame :is(h1,h2,h3,h4,p,span,small,b,strong,a,button,summary,li,dt,dd,th,td,figcaption){font-family:DiskPixel,sans-serif!important;font-synthesis:none}
 
 :host{container:reader / size}.reader-page{position:absolute;inset:0;isolation:isolate;letter-spacing:normal;text-align:start}
+.showcase-pages {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+.showcase-pages > img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
