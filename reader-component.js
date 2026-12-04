@@ -495,22 +495,24 @@ function mountPortfolioReader(page,slug,actions){
     ]
 };
   function displayPages(host, project) {
-    const images = showcasePages[project.slug].map((title, index) => {
-      const number = String(index + 1).padStart(2, "0");
-      const image = document.createElement("img");
-      image.alt = project.title + " · " + title;
-      image.width = 1200;
-      image.height = 900;
-      image.decoding = "async";
-      image.loading = index === 0 ? "eager" : "lazy";
-      image.dataset.src = "assets/showcase-pages/" + project.slug + "/" + number + ".webp";
-      return image;
-    });
     host.classList.add("showcase-pages");
-    host.replaceChildren(...images);
+    host.innerHTML = showcasePages[project.slug].map((title, index) => {
+      const number = String(index + 1).padStart(2, "0");
+      const src = "assets/showcase-pages/" + project.slug + "/" + number + ".webp";
+      return `<div class="media-image" data-image-state="waiting">
+        <img data-src="${src}" alt="${escape(project.title + " · " + title)}"
+             width="1200" height="900" decoding="async" loading="${index ? "lazy" : "eager"}">
+        <span class="media-status"><span class="media-spinner" aria-hidden="true"></span><span class="media-label">图片加载中</span></span>
+      </div>`;
+    }).join("");
+    const images = [...host.querySelectorAll("img")];
     function load(image) {
+      const frame = image.parentElement;
+      frame.dataset.imageState = "loading";
+      frame.setAttribute("aria-busy", "true");
       image.src = image.dataset.src;
       delete image.dataset.src;
+      track(image);
     }
     load(images[0]);
     if (!("IntersectionObserver" in window)) {
