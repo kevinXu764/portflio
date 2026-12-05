@@ -655,3 +655,20 @@ a,button{font:inherit;color:inherit}a{text-decoration:none}button{-webkit-tap-hi
   width: 100%;
   height: auto;
 }
+
+@media (min-width: 1024px) and (min-height: 481px) and (hover: hover) and (pointer: fine) {
+  @container reader (aspect-ratio > 109/100) {
+    .detail-view {
+      --detail-top-gap: 28px;
+      --detail-bottom-gap: 20px;
+      --detail-image-height: calc(100cqh - var(--detail-toolbar-height, 48px) - var(--detail-top-gap) - var(--detail-bottom-gap));
+    }
+    .case-frame {
+      margin-block-start: var(--detail-top-gap);
+    }
+    .showcase-pages > .media-image {
+      justify-self: center;
+      width: min(100%, calc(var(--detail-image-height) / .75));
+    }
+  }
+}

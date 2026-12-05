@@ -61,6 +61,9 @@ function paint(now){
   const target=precise ?? scrollProgress(height);
   const progress=Math.max(0,target);
   const exit=Math.min(1,progress);
+  const layout=layout4(stage.clientWidth,stage.clientHeight);
+  stage.classList.toggle('gallery-desktop',layout.desktop);
+  if(layout.desktop) stage.style.setProperty('--gallery-caption-left', (layout.captionLeft*100)+'%');
   hint.style.opacity=Math.max(0,1-exit*7);
   hint.inert=exit>.17;
   stage.style.setProperty('--wall-grain',motion? .7+exit*.3 : exit);
@@ -73,7 +76,7 @@ function paint(now){
       idleLift=easeIdle((phase-.13)/.24)*(1-easeIdle((phase-.48)/.30));
       idleTick=setTimeout(schedulePaint,40);
     }else if(progress>=.32){idleStart=0;idleLift=0;}
-    motion.draw(progress,idleLift);
+    motion.draw(progress,idleLift,layout);
     stage.classList.add('live');
   }else{
     stage.classList.toggle('fallback-moving',exit>0);
@@ -84,11 +87,10 @@ function paint(now){
   }
   disks.forEach((disk,i)=>{
     const distance=i+1-progress;
-    const L=layout4(stage.clientWidth,stage.clientHeight),rects=L.slots;
     const nearestSlot=i+1-Math.round(progress);
     function setRect(el,r,offset){el.style.left=(r[0]*100)+'%';el.style.top=((r[1]-offset)*100)+'%';el.style.width=(r[2]*100)+'%';el.style.height=(r[2]*stage.clientWidth*1.02)+'px';}
-    if(nearestSlot>=0&&nearestSlot<3)setRect(diskHits[i],rects[nearestSlot],nearestSlot);
-    if(!motion){const rel=i+1-progress;setRect(disk,rackSlot(L,rel),rel);disk.style.opacity=Math.min(1,exit*2);disk.style.visibility=(rel<-.8||rel>2.7)?'hidden':'visible';}
+    if(nearestSlot>=0&&nearestSlot<3)setRect(diskHits[i],layout.slots[nearestSlot],nearestSlot);
+    if(!motion){const rel=i+1-progress;setRect(disk,rackSlot(layout,rel),rel);disk.style.opacity=Math.min(1,exit*2);disk.style.visibility=(rel<-.8||rel>2.7)?'hidden':'visible';}
     // Only settled, visible disk faces are tap targets. Positions mirror the three
     // gallery slots, expressed relative to this disk's own scroll section.
     const nearest=Math.round(progress);
@@ -233,5 +235,6 @@ for (const disk of disks) {
   disk.firstElementChild.addEventListener('load', () => { if (!motion) schedulePaint(); });
 }
 window.addEventListener('resize', schedulePaint);
+desktopGallery.addEventListener('change', schedulePaint);
 reduceMotion.addEventListener('change', schedulePaint);
 schedulePaint();

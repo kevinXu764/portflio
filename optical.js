@@ -1,10 +1,30 @@
 // All poses depend on a single continuous scroll coordinate, including Z, scale and visibility.
 const reduced4=matchMedia('(prefers-reduced-motion: reduce)');
+const desktopGallery=matchMedia('(min-width: 1024px) and (min-height: 481px) and (hover: hover) and (pointer: fine)');
 const diskShade=(p,i)=>Math.max(0,Math.min(.65,(i+1-p)*.19));const createFallbackLens=()=>null;
 const labelImages=works.map((work,i)=>{const image=new Image();image.src=location.protocol==='file:'&&typeof localCovers!=='undefined'?localCovers[i]:work.cover;return image});
 const labelsReady=Promise.all(labelImages.map(img=>img.decode().catch(()=>null))).then(()=>document.fonts?.load('24px DiskPixel')).then(()=>{if(location.protocol==='file:'){const surface=document.createElement('canvas'),ctx=surface.getContext('2d');for(const img of labelImages){if(img.naturalWidth){ctx.drawImage(img,0,0,1,1);ctx.getImageData(0,0,1,1);break}}}});
 const radial4=.061,zoom4=1.093;
-function layout4(w,h){const wide=w/h>1.09,A=w/h;const size=wide?Math.min(.69,.77/A):.735;return {wide,home:wide?[.68,.51,Math.min(.50,.73/A)]:[.50,.57,Math.min(.84,.55/A)],slots:wide?[[size*.44,.42,size],[.50,.88,Math.min(.26,.32/A)],[.76,.965,Math.min(.20,.23/A)]]:[[.203,.345,size],[.425,.77,.455],[.66,1.045,.36]]};}
+function layout4(w,h){
+  const aspect=w/h, wide=aspect>1.09, desktop=wide&&desktopGallery.matches;
+  const size=wide?Math.min(.69,.77/aspect):.735;
+  const home=wide?[.68,.51,Math.min(.50,.73/aspect)]:[.50,.57,Math.min(.84,.55/aspect)];
+  if(!wide) return {desktop,home,slots:[[.203,.345,size],[.425,.77,.455],[.66,1.045,.36]]};
+
+  const nextSize=Math.min(.26,.32/aspect), lastSize=Math.min(.20,.23/aspect);
+  if(!desktop) return {desktop,home,slots:[[size*.44,.42,size],[.50,.88,nextSize],[.76,.965,lastSize]]};
+
+  const center=.42, mainSize=Math.min(size,.49), gap=.02;
+  // Lay out the visible disks edge to edge so their hit areas stay separate.
+  const nextLeft=center+mainSize/2+gap;
+  const fit=Math.min(1,(1-gap-nextLeft-gap)/(nextSize+lastSize));
+  const nextWidth=nextSize*fit, lastWidth=lastSize*fit;
+  return {desktop,home,captionLeft:center+mainSize/2+20/w,slots:[
+    [center,.42,mainSize],
+    [nextLeft+nextWidth/2,.88,nextWidth],
+    [nextLeft+nextWidth+gap+lastWidth/2,.965,lastWidth]
+  ]};
+}
 function rackSlot(L,t){const pick=k=>k<0?[L.slots[0][0],L.slots[0][1]+k*1.34,L.slots[0][2]]:k>2?[L.slots[2][0],L.slots[2][1]+(k-2)*.63,L.slots[2][2]]:L.slots[k];const k=Math.floor(t),f=t-k,a=pick(k),b=pick(k+1);return a.map((n,j)=>n+(b[j]-n)*f)}
 function createDiskMotion(stage){
  const T=THREE,V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z),lerp=T.MathUtils.lerp,smooth=(a,b,x)=>T.MathUtils.smoothstep(x,a,b);
@@ -16,7 +36,7 @@ function createDiskMotion(stage){
  const rt=new T.WebGLRenderTarget(8,8,{minFilter:T.LinearFilter,magFilter:T.LinearFilter});const postScene=new T.Scene(),quadCam=new T.Camera();const post=new T.ShaderMaterial({uniforms:{frame:{value:rt.texture},texel:{value:new T.Vector2()},pitch:{value:3.},radial:{value:radial4},zoom:{value:zoom4}},vertexShader:`varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,0.,1.);}`,fragmentShader:`uniform sampler2D frame;uniform vec2 texel;uniform float pitch,radial,zoom;varying vec2 v;void main(){vec2 p=2.*v-1.;float r=dot(p,p);vec2 uv=clamp(.5+.5*p*(1.+radial*r)/zoom,texel*.5,1.-texel*.5);vec3 c=texture2D(frame,uv).rgb;float fringe=.31*smoothstep(.3,1.7,r);c.r=mix(c.r,texture2D(frame,uv+vec2(texel.x,0.)).r,fringe);c.b=mix(c.b,texture2D(frame,uv-vec2(texel.x,0.)).b,fringe);gl_FragColor=vec4(c*(1.-.09*r),1.);
 #include <colorspace_fragment>
  gl_FragColor.rgb*=.971+.029*cos(6.283185*gl_FragCoord.y/pitch);}`});postScene.add(new T.Mesh(new T.PlaneGeometry(2,2),post));let last='';
- function draw(p,idle=0){const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;const L=layout4(w,h),home=L.home,span=4.7/home[2],H=span*h/w,pr=Math.min(1,p),turn=smooth(.14,.94,pr); const density = Math.min(devicePixelRatio || 1, 2, 2560 / Math.max(w, h), Math.sqrt(4000000 / (w * h)));
+ function draw(p,idle,L){const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;const home=L.home,span=4.7/home[2],H=span*h/w,pr=Math.min(1,p),turn=smooth(.14,.94,pr); const density = Math.min(devicePixelRatio || 1, 2, 2560 / Math.max(w, h), Math.sqrt(4000000 / (w * h)));
  const width = Math.max(1, Math.round(w * density)), height = Math.max(1, Math.round(h * density));
  const sizeKey = [w, h, width, height].join(',');
  if(last !== sizeKey){last=sizeKey;renderer.setSize(width,height,false);rt.setSize(width,height);post.uniforms.texel.value.set(1/rt.width,1/rt.height);post.uniforms.pitch.value=Math.max(3,renderer.domElement.height/305);const reach=Math.max(span,H)*.84+4;Object.assign(sun.shadow.camera,{left:-reach,right:reach,top:reach,bottom:-reach,near:.1,far:65});sun.shadow.camera.updateProjectionMatrix();}

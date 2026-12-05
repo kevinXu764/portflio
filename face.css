@@ -27,3 +27,8 @@
 @container (max-aspect-ratio: 109/100) {
   .caption .design-type { flex-basis: 100%; border: 0; padding: 0; }
 }
+
+.gallery-desktop .caption {
+  left: var(--gallery-caption-left);
+  width: calc(95% - var(--gallery-caption-left));
+}
