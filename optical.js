@@ -14,13 +14,14 @@ function layout4(w,h){
   const nextSize=Math.min(.26,.32/aspect), lastSize=Math.min(.20,.23/aspect);
   if(!desktop) return {desktop,home,slots:[[size*.44,.42,size],[.50,.88,nextSize],[.76,.965,lastSize]]};
 
-  const center=.42, mainSize=Math.min(size,.49), gap=.02;
-  // Lay out the visible disks edge to edge so their hit areas stay separate.
-  const nextLeft=center+mainSize/2+gap;
+  const mainSize=Math.min(size,.49), gap=.02;
+  // The caption and the queued disks keep their shared anchor when the main disk moves.
+  const rightSideAnchor=.42+mainSize/2;
+  const nextLeft=rightSideAnchor+gap;
   const fit=Math.min(1,(1-gap-nextLeft-gap)/(nextSize+lastSize));
   const nextWidth=nextSize*fit, lastWidth=lastSize*fit;
-  return {desktop,home,captionLeft:center+mainSize/2+20/w,slots:[
-    [center,.42,mainSize],
+  return {desktop,home,captionLeft:rightSideAnchor+20/w,slots:[
+    [.30,.42,mainSize],
     [nextLeft+nextWidth/2,.88,nextWidth],
     [nextLeft+nextWidth+gap+lastWidth/2,.965,lastWidth]
   ]};
