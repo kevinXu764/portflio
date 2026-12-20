@@ -67,7 +67,7 @@ function paint(now){
   hint.style.opacity=Math.max(0,1-exit*7);
   hint.inert=exit>.17;
   stage.style.setProperty('--wall-grain',motion? .7+exit*.3 : exit);
-  document.getElementById('counter').textContent=progress<.5?'D / 05':String(Math.round(progress)).padStart(2,'0')+' / 05';
+  document.getElementById('counter').textContent=(progress<.5?'D':String(Math.round(progress)).padStart(2,'0'))+' / '+String(disks.length).padStart(2,'0');
   if(motion){
     const resting=progress===0 && !document.hidden && !reel.inert && !glide && !drag;
     if(resting && !reduceMotion.matches){
@@ -106,7 +106,7 @@ function paint(now){
     fallbackLens ||= createFallbackLens(stage,disks);
     fallbackLens?.draw(progress);
   }
-  const ticket=document.querySelector('.contact-ticket'),open=easeIdle((progress-4.32)/.68);ticket.style.setProperty('--open',open);ticket.inert=open<.996;ticket.setAttribute('aria-hidden',String(open<.996));
+  const ticket=document.querySelector('.contact-ticket'),open=easeIdle((progress-disks.length+.68)/.68);ticket.style.setProperty('--open',open);ticket.inert=open<.996;ticket.setAttribute('aria-hidden',String(open<.996));
   if(glide)schedulePaint();
 }
 function schedulePaint(){

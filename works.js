@@ -30,6 +30,17 @@ const works = [
     ]
   },
   {
+    "slug": "vibe-coding",
+    "title": "Vibe Coding",
+    "en": "VIBE CODING",
+    "category": "AI 辅助创意编程",
+    "description": "用自然语言构建交互体验，收录七个创意编程实验及其完整提示词。",
+    "summary": "交互作品锦集",
+    "cover": "cases/vibe-coding/after-rain.jpg",
+    "color": "#8877cb",
+    "tags": ["Web", "AI", "创意编程"]
+  },
+  {
     "slug": "yanshuju",
     "title": "研数据",
     "en": "YANSHUJU",

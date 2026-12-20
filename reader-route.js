@@ -1,6 +1,10 @@
 // The reader is a component in the gallery document, never a second browsing context.
 const readerLayer=document.getElementById('reader-layer'), readerRoot=readerLayer.attachShadow({mode:'open'});
 const readerCSS=document.createElement('link');readerCSS.rel='stylesheet';readerCSS.href='reader-component.css';readerRoot.append(readerCSS);
+const vibeCSS=document.createElement('link');
+vibeCSS.rel='stylesheet';
+vibeCSS.href='cases/vibe-coding/player.css';
+readerRoot.append(vibeCSS);
 const readerBody=document.createElement('div');readerBody.className='reader-page';readerRoot.append(readerBody);
 const findWork=slug=>works.find(w=>w.slug===slug);let reading='',disposeReader=null,closingTimer=0,requestedReturn='';
 function placeDisk(slug){const card=document.getElementById('disk-'+slug);if(!card)return;glide=null;reel.classList.remove('controlled');reel.scrollTop=card.offsetTop;if(frame)cancelAnimationFrame(frame);paint(performance.now())}

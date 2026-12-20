@@ -550,7 +550,7 @@ function mountPortfolioReader(page,slug,actions){
     images.slice(1).forEach(image => observer.observe(image));
   }
 
-  const cases = works.filter(work => showcasePages[work.slug]);
+  const cases = works.filter(work => showcasePages[work.slug] || work.slug === "vibe-coding");
   const index = cases.findIndex(project => project.slug === slug);
   var scroller = page.querySelector(".detail-view");
   var url = (project) => "detail.html?work=" + encodeURIComponent(project.slug);
@@ -584,7 +584,11 @@ function mountPortfolioReader(page,slug,actions){
     page.querySelector("#detail-count").textContent = String(index + 1).padStart(2, "0") + " / " + String(cases.length).padStart(2, "0");
     page.querySelector("#project").hidden = false;
     scroller.classList.add("is-" + project.slug);
-    displayPages(host, project);
+    if (project.slug === "vibe-coding") {
+      mountVibePlayer(host, life.signal);
+    } else {
+      displayPages(host, project);
+    }
     const previous = cases[(index + cases.length - 1) % cases.length];
     const next = cases[(index + 1) % cases.length];
     for (const [id, data] of [["previous-project", previous], ["next-project", next]]) {

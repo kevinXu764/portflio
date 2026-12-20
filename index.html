@@ -6,20 +6,20 @@ html.booting,html.booting body{background:#020403!important;margin:0}.booting .c
 .intro-copy h1.pixel-logo{font-size:1rem;display:grid;width:min(37cqw,62cqh);gap:min(1.6cqw,2.3cqh);margin:2.5cqh 0 2.6cqh}.pixel-logo svg{display:block;width:100%;height:auto;overflow:visible}.pixel-logo .my{width:52%}.ticket-line small.contact-name{font-size:17px;color:#2d4636}.contact-ticket:not([inert]){pointer-events:auto;user-select:text}.ticket-main dd a{color:inherit;text-decoration:underline;text-underline-offset:2px}.ticket-main dd{min-width:0}@container(max-aspect-ratio:109/100){.intro-copy h1.pixel-logo{width:min(84cqw,55cqh);grid-template-columns:1fr 2fr;gap:3.3cqw;align-items:end;margin:2cqh 0}.pixel-logo .my{width:100%}}
 </style>
 <script>document.documentElement.classList.add('booting');</script><meta name="theme-color" content="#020403"><title>MY WORK</title><link rel="icon" href="data:,"><link rel="preload" as="image" href="poster.png"><link rel="preload" as="font" href="assets/ark-pixel-12-zh-hans.woff2" type="font/woff2" crossorigin><link rel="stylesheet" href="face.css">
-<style>.disk .index-sticker{position:absolute;left:10%;width:79%;top:82%;height:11.5%;background:var(--paper);color:var(--mark);pointer-events:none}.index-sticker b{position:absolute;left:3%;top:20%;height:60%;width:calc(var(--bars)*2.55%);background:repeating-linear-gradient(90deg,currentColor 0 60%,transparent 60% 100%);background-size:calc(100% / var(--bars)) 100%}.index-sticker::before,.index-sticker::after{content:'';position:absolute;background:currentColor}.index-sticker::before{right:3%;top:48%;width:5%;height:5%}.index-sticker::after{right:5%;top:36%;width:1%;height:30%}</style></head><body><div id="power-on" hidden role="status" aria-label="正在加载作品集"><div class="boot-unit"><div class="boot-row"><strong>加载中</strong><output aria-hidden="true">0%</output></div><div class="boot-meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>
+<style>.disk .index-sticker{position:absolute;left:10%;width:79%;top:82%;height:11.5%;background:var(--paper);color:var(--mark);pointer-events:none}.index-sticker b{position:absolute;left:3%;top:20%;height:60%;width:calc(var(--bars)*2.55%);background:repeating-linear-gradient(90deg,currentColor 0 60%,transparent 60% 100%);background-size:calc(100% / var(--bars)) 100%}.index-sticker::before,.index-sticker::after{content:'';position:absolute;background:currentColor}.index-sticker::before{right:3%;top:48%;width:5%;height:5%}.index-sticker::after{right:5%;top:36%;width:1%;height:30%}</style><style>#disk-vibe-coding .disk img:first-child{filter:hue-rotate(62deg) saturate(1.7) drop-shadow(4px 7px 2px #23382755)}</style></head><body><div id="power-on" hidden role="status" aria-label="正在加载作品集"><div class="boot-unit"><div class="boot-row"><strong>加载中</strong><output aria-hidden="true">0%</output></div><div class="boot-meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>
 <script>(()=>{const root=document.documentElement,overlay=document.querySelector('#power-on'),num=overlay.querySelector('output'),blocks=[...overlay.querySelectorAll('i')],reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;overlay.hidden=false;let start=null,last=-1,finished=false;function tick(now){if(start===null)start=now;const elapsed=now-start,stage=document.querySelector('.stage'),poster=document.querySelector('.loaded-box');const ready=stage?.classList.contains('live')||(document.readyState!=='loading'&&poster?.complete&&poster.naturalWidth>0);const progress=Math.min(ready||elapsed>6500?100:96,Math.floor(elapsed/20));if(last!==progress){last=progress;num.textContent=progress+'%';blocks.forEach((b,i)=>b.classList.toggle('on',i<Math.floor(progress*24/100)));}if(progress<100){requestAnimationFrame(tick);return}if(finished)return;finished=true;setTimeout(()=>{root.classList.remove('booting');document.querySelector('meta[name=theme-color]').content='#adb397';overlay.classList.add('ignite');setTimeout(()=>overlay.remove(),reduce?0:590)},95)}requestAnimationFrame(tick)})();</script>
-<div class="chassis"><div class="plate" aria-hidden="true"><span><b>D/05</b> DISK ARCHIVE</span><span><i class="led"></i>ONLINE <em> ／ 2HD</em></span></div><main class="stage" aria-label="MY WORK 软盘作品集">
+<div class="chassis"><div class="plate" aria-hidden="true"><span><b>D/06</b> DISK ARCHIVE</span><span><i class="led"></i>ONLINE <em> ／ 2HD</em></span></div><main class="stage" aria-label="MY WORK 软盘作品集">
   <div class="cover" aria-hidden="true"><img class="empty-box" src="poster.png" width="1080" height="1920" alt=""><img class="loaded-box" src="poster.png" fetchpriority="high" width="1080" height="1920" alt=""></div>
-  <div class="reel" tabindex="0" role="region" aria-label="上下滑动浏览五张软盘">
+  <div class="reel" tabindex="0" role="region" aria-label="上下滑动浏览六张软盘">
     <section class="stop intro" id="home">
-      <div class="intro-copy"><div class="code" aria-hidden="true">CAT. NO. 004</div><h1 class="pixel-logo" aria-label="MY WORK"><svg class="my" viewBox="320 336 440 208" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><defs><path id="px-my" d="M330 338h56v29h-56z M470 338h56v29h-56z M554 338h56v29h-56z M694 338h56v29h-56z M330 367h84v29h-84z M442 367h84v29h-84z M554 367h56v29h-56z M694 367h56v29h-56z M330 396h196v29h-196z M582 396h56v29h-56z M666 396h56v29h-56z M330 425h56v29h-56z M414 425h28v29h-28z M470 425h56v29h-56z M610 425h84v29h-84z M330 454h56v29h-56z M470 454h56v29h-56z M610 454h84v29h-84z M330 483h56v29h-56z M470 483h56v29h-56z M610 483h84v29h-84z M330 512h56v29h-56z M470 512h56v29h-56z M610 512h84v29h-84z"/></defs><use href="#px-my" x="-7" fill="#d94443"/><use href="#px-my" x="7" fill="#3888dc"/><use href="#px-my" fill="#21392e"/></svg><svg class="work" viewBox="117 590 845 208" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><defs><path id="px-work" d="M127 592h50v29h-50z M302 592h50v29h-50z M402 592h125v29h-125z M577 592h150v29h-150z M777 592h50v29h-50z M902 592h50v29h-50z M127 621h50v29h-50z M302 621h50v29h-50z M377 621h50v29h-50z M502 621h50v29h-50z M577 621h50v29h-50z M702 621h50v29h-50z M777 621h50v29h-50z M877 621h50v29h-50z M127 650h50v29h-50z M302 650h50v29h-50z M377 650h50v29h-50z M502 650h50v29h-50z M577 650h50v29h-50z M702 650h50v29h-50z M777 650h50v29h-50z M852 650h50v29h-50z M127 679h50v29h-50z M227 679h25v29h-25z M302 679h50v29h-50z M377 679h50v29h-50z M502 679h50v29h-50z M577 679h150v29h-150z M777 679h100v29h-100z M127 708h50v29h-50z M202 708h75v29h-75z M302 708h50v29h-50z M377 708h50v29h-50z M502 708h50v29h-50z M577 708h50v29h-50z M652 708h50v29h-50z M777 708h50v29h-50z M852 708h50v29h-50z M127 737h100v29h-100z M252 737h100v29h-100z M377 737h50v29h-50z M502 737h50v29h-50z M577 737h50v29h-50z M677 737h50v29h-50z M777 737h50v29h-50z M877 737h50v29h-50z M152 766h50v29h-50z M277 766h50v29h-50z M402 766h125v29h-125z M577 766h50v29h-50z M702 766h50v29h-50z M777 766h50v29h-50z M902 766h50v29h-50z"/></defs><use href="#px-work" x="-7" fill="#d94443"/><use href="#px-work" x="7" fill="#3888dc"/><use href="#px-work" fill="#21392e"/></svg></h1><div class="scope" aria-hidden="true">3.5 INCH  /  MF2-HD</div></div>
+      <div class="intro-copy"><div class="code">KEVIN XU　/　PRODUCT &amp; UI DESIGN</div><h1 class="pixel-logo" aria-label="MY WORK"><svg class="my" viewBox="320 336 440 208" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><defs><path id="px-my" d="M330 338h56v29h-56z M470 338h56v29h-56z M554 338h56v29h-56z M694 338h56v29h-56z M330 367h84v29h-84z M442 367h84v29h-84z M554 367h56v29h-56z M694 367h56v29h-56z M330 396h196v29h-196z M582 396h56v29h-56z M666 396h56v29h-56z M330 425h56v29h-56z M414 425h28v29h-28z M470 425h56v29h-56z M610 425h84v29h-84z M330 454h56v29h-56z M470 454h56v29h-56z M610 454h84v29h-84z M330 483h56v29h-56z M470 483h56v29h-56z M610 483h84v29h-84z M330 512h56v29h-56z M470 512h56v29h-56z M610 512h84v29h-84z"/></defs><use href="#px-my" x="-7" fill="#d94443"/><use href="#px-my" x="7" fill="#3888dc"/><use href="#px-my" fill="#21392e"/></svg><svg class="work" viewBox="117 590 845 208" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><defs><path id="px-work" d="M127 592h50v29h-50z M302 592h50v29h-50z M402 592h125v29h-125z M577 592h150v29h-150z M777 592h50v29h-50z M902 592h50v29h-50z M127 621h50v29h-50z M302 621h50v29h-50z M377 621h50v29h-50z M502 621h50v29h-50z M577 621h50v29h-50z M702 621h50v29h-50z M777 621h50v29h-50z M877 621h50v29h-50z M127 650h50v29h-50z M302 650h50v29h-50z M377 650h50v29h-50z M502 650h50v29h-50z M577 650h50v29h-50z M702 650h50v29h-50z M777 650h50v29h-50z M852 650h50v29h-50z M127 679h50v29h-50z M227 679h25v29h-25z M302 679h50v29h-50z M377 679h50v29h-50z M502 679h50v29h-50z M577 679h150v29h-150z M777 679h100v29h-100z M127 708h50v29h-50z M202 708h75v29h-75z M302 708h50v29h-50z M377 708h50v29h-50z M502 708h50v29h-50z M577 708h50v29h-50z M652 708h50v29h-50z M777 708h50v29h-50z M852 708h50v29h-50z M127 737h100v29h-100z M252 737h100v29h-100z M377 737h50v29h-50z M502 737h50v29h-50z M577 737h50v29h-50z M677 737h50v29h-50z M777 737h50v29h-50z M877 737h50v29h-50z M152 766h50v29h-50z M277 766h50v29h-50z M402 766h125v29h-125z M577 766h50v29h-50z M702 766h50v29h-50z M777 766h50v29h-50z M902 766h50v29h-50z"/></defs><use href="#px-work" x="-7" fill="#d94443"/><use href="#px-work" x="7" fill="#3888dc"/><use href="#px-work" fill="#21392e"/></svg></h1><div class="scope">关注数字产品与交互体验</div></div>
       <button class="hint" type="button" aria-controls="disk-zhuozai-ai">下滑查看<span aria-hidden="true">↓</span></button>
     </section>
     <article class="stop card" id="disk-zhuozai-ai" aria-labelledby="zhuozai-ai-title" style="--accent:#68559a">
       <div class="disk" style="--paper:#855bd0;--mark:#f4ebd5;--bars:1"><img src="disks/zhuozai-ai.webp" width="752" height="736" alt="桌崽 AI 作品软盘"><img class="fallback-cover" src="assets/zhuozai-ai-cover.webp" alt=""><i class="index-sticker" aria-hidden="true"><b></b></i></div>
       <a class="disk-hit" href="detail.html?work=zhuozai-ai" aria-label="打开桌崽 AI作品详情" tabindex="-1"></a>
       <div class="caption">
-        <p class="position"><span>01 / 05</span><span class="design-type">AI 陪伴产品设计</span></p>
+        <p class="position"><span>01 / 06</span><span class="design-type">AI 陪伴产品设计</span></p>
         <h2 id="zhuozai-ai-title">桌崽 AI</h2>
         <p class="description">创建自己的 AI 角色，和它聊天、视频通话，或让它在桌面上作伴。</p>
         <a class="read-work" href="detail.html?work=zhuozai-ai" aria-label="查看桌崽 AI作品详情">查看作品 <span aria-hidden="true">→</span></a>
@@ -29,48 +29,58 @@ html.booting,html.booting body{background:#020403!important;margin:0}.booting .c
       <div class="disk" style="--paper:#8fcfba;--mark:#203c36;--bars:2"><img src="disks/yunong.webp" width="752" height="736" alt="雨浓陪诊 作品软盘"><img class="fallback-cover" src="assets/yunong-cover.webp" alt=""><i class="index-sticker" aria-hidden="true"><b></b></i></div>
       <a class="disk-hit" href="detail.html?work=yunong" aria-label="打开雨浓陪诊作品详情" tabindex="-1"></a>
       <div class="caption">
-        <p class="position"><span>02 / 05</span><span class="design-type">医疗陪诊服务设计</span></p>
+        <p class="position"><span>02 / 06</span><span class="design-type">医疗陪诊服务设计</span></p>
         <h2 id="yunong-title">雨浓陪诊</h2>
         <p class="description">家属预约陪诊、查看就医进度，陪诊员接单并记录服务。</p>
         <a class="read-work" href="detail.html?work=yunong" aria-label="查看雨浓陪诊作品详情">查看作品 <span aria-hidden="true">→</span></a>
       </div>
     </article>
+    <article class="stop card" id="disk-vibe-coding" aria-labelledby="vibe-coding-title" style="--accent:#665290">
+      <div class="disk" style="--paper:#ab9bf4;--mark:#261c49;--bars:3"><img src="disks/game-ui.webp" width="752" height="736" alt="Vibe Coding 作品软盘"><img class="fallback-cover" src="cases/vibe-coding/after-rain.jpg" alt=""><i class="index-sticker" aria-hidden="true"><b></b></i></div>
+      <a class="disk-hit" href="detail.html?work=vibe-coding" aria-label="打开Vibe Coding作品详情" tabindex="-1"></a>
+      <div class="caption">
+        <p class="position"><span>03 / 06</span><span class="design-type">AI 辅助创意编程</span></p>
+        <h2 id="vibe-coding-title">Vibe Coding</h2>
+        <p class="description">用自然语言构建交互体验，收录七个创意编程实验及其完整提示词。</p>
+        <a class="read-work" href="detail.html?work=vibe-coding" aria-label="查看Vibe Coding作品详情">查看作品 <span aria-hidden="true">→</span></a>
+      </div>
+    </article>
     <article class="stop card" id="disk-yanshuju" aria-labelledby="yanshuju-title" style="--accent:#167263">
-      <div class="disk" style="--paper:#ff9365;--mark:#492b32;--bars:3"><img src="disks/yanshuju.webp" width="752" height="736" alt="研数据 作品软盘"><img class="fallback-cover" src="assets/yanshuju-cover.webp" alt=""><i class="index-sticker" aria-hidden="true"><b></b></i></div>
+      <div class="disk" style="--paper:#ff9365;--mark:#492b32;--bars:4"><img src="disks/yanshuju.webp" width="752" height="736" alt="研数据 作品软盘"><img class="fallback-cover" src="assets/yanshuju-cover.webp" alt=""><i class="index-sticker" aria-hidden="true"><b></b></i></div>
       <a class="disk-hit" href="detail.html?work=yanshuju" aria-label="打开研数据作品详情" tabindex="-1"></a>
       <div class="caption">
-        <p class="position"><span>03 / 05</span><span class="design-type">考研择校产品设计</span></p>
+        <p class="position"><span>04 / 06</span><span class="design-type">考研择校产品设计</span></p>
         <h2 id="yanshuju-title">研数据</h2>
         <p class="description">按城市和预算筛选学校，对比专业的学费、学制和复试线。</p>
         <a class="read-work" href="detail.html?work=yanshuju" aria-label="查看研数据作品详情">查看作品 <span aria-hidden="true">→</span></a>
       </div>
     </article>
     <article class="stop card" id="disk-data-visualization" aria-labelledby="data-visualization-title" style="--accent:#b33d41">
-      <div class="disk" style="--paper:#4159a6;--mark:#e8edff;--bars:4"><img src="disks/data-visualization.webp" width="752" height="736" alt="数据可视化 作品软盘"><img class="fallback-cover" src="assets/data-visualization-sunburst-20261106.webp" alt=""><i class="index-sticker" aria-hidden="true"><b></b></i></div>
+      <div class="disk" style="--paper:#4159a6;--mark:#e8edff;--bars:5"><img src="disks/data-visualization.webp" width="752" height="736" alt="数据可视化 作品软盘"><img class="fallback-cover" src="assets/data-visualization-sunburst-20261106.webp" alt=""><i class="index-sticker" aria-hidden="true"><b></b></i></div>
       <a class="disk-hit" href="detail.html?work=data-visualization" aria-label="打开数据可视化作品详情" tabindex="-1"></a>
       <div class="caption">
-        <p class="position"><span>04 / 05</span><span class="design-type">信息与图表设计</span></p>
+        <p class="position"><span>05 / 06</span><span class="design-type">信息与图表设计</span></p>
         <h2 id="data-visualization-title">数据可视化</h2>
         <p class="description">用地图、关系图和统计图呈现南京人文、国考招录等五个专题。</p>
         <a class="read-work" href="detail.html?work=data-visualization" aria-label="查看数据可视化作品详情">查看作品 <span aria-hidden="true">→</span></a>
       </div>
     </article>
     <article class="stop card" id="disk-game-ui" aria-labelledby="game-ui-title" style="--accent:#735897">
-      <div class="disk" style="--paper:#ecdc61;--mark:#29343d;--bars:5"><img src="disks/game-ui.webp" width="752" height="736" alt="游戏 UI 作品软盘"><img class="fallback-cover" src="assets/game-ui-poster-v2-20261106.webp" alt=""><i class="index-sticker" aria-hidden="true"><b></b></i></div>
+      <div class="disk" style="--paper:#ecdc61;--mark:#29343d;--bars:6"><img src="disks/game-ui.webp" width="752" height="736" alt="游戏 UI 作品软盘"><img class="fallback-cover" src="assets/game-ui-poster-v2-20261106.webp" alt=""><i class="index-sticker" aria-hidden="true"><b></b></i></div>
       <a class="disk-hit" href="detail.html?work=game-ui" aria-label="打开游戏 UI作品详情" tabindex="-1"></a>
       <div class="caption">
-        <p class="position"><span>05 / 05</span><span class="design-type">游戏界面设计</span></p>
+        <p class="position"><span>06 / 06</span><span class="design-type">游戏界面设计</span></p>
         <h2 id="game-ui-title">游戏 UI</h2>
         <p class="description">展示都市二次元和赛博废土两种风格的角色界面与装备图标。</p>
         <a class="read-work" href="detail.html?work=game-ui" aria-label="查看游戏 UI作品详情">查看作品 <span aria-hidden="true">→</span></a>
       </div>
     </article>
   </div>
-  <aside class="contact-ticket" aria-label="ke_vin 的联系方式" aria-hidden="true" inert><div class="ticket-index" aria-hidden="true">D/05<br><b>END</b></div><div class="ticket-main"><div class="ticket-line"><h2>联系方式</h2><small class="contact-name">ke_vin</small></div><dl><dt>电话</dt><dd><a href="tel:15216648689">15216648689</a></dd><dt>邮箱</dt><dd><a href="mailto:2592887566@qq.com">2592887566@qq.com</a></dd><dt>微信</dt><dd>aquan_928</dd></dl></div></aside>
-  <div class="register" aria-hidden="true"></div><div class="stamp" aria-hidden="true" id="counter">D / 05</div><div id="reader-layer" hidden></div>
+  <aside class="contact-ticket" aria-label="ke_vin 的联系方式" aria-hidden="true" inert><div class="ticket-index" aria-hidden="true">D/06<br><b>END</b></div><div class="ticket-main"><div class="ticket-line"><h2>联系方式</h2><small class="contact-name">ke_vin</small></div><dl><dt>电话</dt><dd><a href="tel:15216648689">15216648689</a></dd><dt>邮箱</dt><dd><a href="mailto:2592887566@qq.com">2592887566@qq.com</a></dd><dt>微信</dt><dd>aquan_928</dd></dl></div></aside>
+  <div class="register" aria-hidden="true"></div><div class="stamp" aria-hidden="true" id="counter">D / 06</div><div id="reader-layer" hidden></div>
 </main><div class="rail" aria-hidden="true"><i></i><span class="ticks"></span><span>3.5″ ／ 1.44 MB</span><span class="ticks"></span><i></i></div></div><script src="three.min.js"></script>
 <script src="works.js"></script>
-<script src="hardware.js?v=labels4"></script>
+<script src="hardware.js?v=labels6"></script>
 <script>if(location.protocol==='file:')document.write('<script src="file-covers.js"><\/script>');</script>
 <script src="optical.js"></script>
 <script src="gallery.js"></script>
@@ -85,6 +95,6 @@ html.booting,html.booting body{background:#020403!important;margin:0}.booting .c
 <section class="not-found" id="not-found" hidden><p>作品详情</p><h1>暂时没有这件作品的详情。</h1><a target="_top" href="index.html#works">返回作品列表 ↗</a></section>
 
 </main></div></div>
-</template><script src="reader-component.js"></script>
+</template><script src="cases/vibe-coding/clips.js"></script><script src="cases/vibe-coding/player.js"></script><script src="reader-component.js"></script>
 <script src="reader-route.js?v=single-document"></script>
 </body></html>
