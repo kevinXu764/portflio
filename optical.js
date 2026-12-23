@@ -2,8 +2,22 @@
 const reduced4=matchMedia('(prefers-reduced-motion: reduce)');
 const desktopGallery=matchMedia('(min-width: 1024px) and (min-height: 481px) and (hover: hover) and (pointer: fine)');
 const diskShade=(p,i)=>Math.max(0,Math.min(.65,(i+1-p)*.19));const createFallbackLens=()=>null;
-const labelImages=works.map((work,i)=>{const image=new Image();image.src=location.protocol==='file:'&&typeof localCovers!=='undefined'?localCovers[i]:work.cover;return image});
-const labelsReady=Promise.all(labelImages.map(img=>img.decode().catch(()=>null))).then(()=>document.fonts?.load('24px DiskPixel')).then(()=>{if(location.protocol==='file:'){const surface=document.createElement('canvas'),ctx=surface.getContext('2d');for(const img of labelImages){if(img.naturalWidth){ctx.drawImage(img,0,0,1,1);ctx.getImageData(0,0,1,1);break}}}});
+const labelImages=[];
+async function prepareLabels(){
+  const local=location.protocol==='file:';
+  if(local && typeof localCovers==='undefined')await resource('file-covers.js');
+  await Promise.all(works.map((work,i)=>new Promise((resolve,reject)=>{
+    const img=labelImages[i]=new Image();
+    img.fetchPriority='low';
+    img.onload=resolve;img.onerror=reject;
+    img.src=local?localCovers[i]:work.cover;
+  })));
+  if(document.fonts)await document.fonts.load('24px DiskPixel').catch(()=>{});
+  if(local){
+    const ctx=document.createElement('canvas').getContext('2d');
+    ctx.drawImage(labelImages[0],0,0,1,1);ctx.getImageData(0,0,1,1);
+  }
+}
 const radial4=.061,zoom4=1.093;
 function layout4(w,h){
   const aspect=w/h, wide=aspect>1.09, desktop=wide&&desktopGallery.matches;
@@ -30,13 +44,13 @@ function rackSlot(L,t){const pick=k=>k<0?[L.slots[0][0],L.slots[0][1]+k*1.34,L.s
 function createDiskMotion(stage){
  const T=THREE,V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z),lerp=T.MathUtils.lerp,smooth=(a,b,x)=>T.MathUtils.smoothstep(x,a,b);
  const renderer=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance'});renderer.domElement.className='world';renderer.domElement.setAttribute('aria-hidden','true');renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;
- const scene=new T.Scene(),cam=new T.OrthographicCamera(-1,1,1,-1,.1,125);const {box:holder,disks,ground}=hardware4(T,scene);scene.background=new T.Color(0xbac1aa);
- const surface=new T.Group();scene.add(surface);surface.add(ground);ground.castShadow=false;ground.receiveShadow=true;const grid=new T.GridHelper(100,80,0x9ca28c,0x9ca28c);surface.add(grid);grid.position.y=.002;grid.material.transparent=true;grid.material.opacity=.13;grid.material.depthWrite=false;
- scene.add(new T.HemisphereLight(0xfff4d8,0xb2b399,1.40));const sun=new T.DirectionalLight(0xffe4bf,2.15);scene.add(sun,sun.target);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.bias=-.00025;sun.shadow.normalBias=.012;const rim=new T.DirectionalLight(0xc5e2de,1.05);rim.position.set(5,4,-4);scene.add(rim);
+ const scene=new T.Scene(),cam=new T.OrthographicCamera(-1,1,1,-1,.1,125);const {box:holder,disks,ground}=hardware4(T,scene);scene.background=new T.Color(0xdce6f4);
+ const surface=new T.Group();scene.add(surface);surface.add(ground);ground.castShadow=false;ground.receiveShadow=true;const grid=new T.GridHelper(100,80,0x8295ae,0x8295ae);surface.add(grid);grid.position.y=.002;grid.material.transparent=true;grid.material.opacity=.078;grid.material.depthWrite=false;
+ scene.add(new T.HemisphereLight(0xffffff,0xcedfff,1.62));const sun=new T.DirectionalLight(0xfffdf9,1.89);scene.add(sun,sun.target);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.bias=-.00025;sun.shadow.normalBias=.012;const rim=new T.DirectionalLight(0xc6ddff,1.22);rim.position.set(5,4,-4);scene.add(rim);
  const homes=disks.map(d=>d.position.clone()),qs=disks.map(d=>d.quaternion.clone()),origin=V(0,1.47,0),homeAim=V(6.4,5.73,9).normalize(),front=V(0,0,1),direction=V(),dest=V(),axisX=V(),axisY=V(),identity=new T.Quaternion();
- const rt=new T.WebGLRenderTarget(8,8,{minFilter:T.LinearFilter,magFilter:T.LinearFilter});const postScene=new T.Scene(),quadCam=new T.Camera();const post=new T.ShaderMaterial({uniforms:{frame:{value:rt.texture},texel:{value:new T.Vector2()},pitch:{value:3.},radial:{value:radial4},zoom:{value:zoom4}},vertexShader:`varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,0.,1.);}`,fragmentShader:`uniform sampler2D frame;uniform vec2 texel;uniform float pitch,radial,zoom;varying vec2 v;void main(){vec2 p=2.*v-1.;float r=dot(p,p);vec2 uv=clamp(.5+.5*p*(1.+radial*r)/zoom,texel*.5,1.-texel*.5);vec3 c=texture2D(frame,uv).rgb;float fringe=.31*smoothstep(.3,1.7,r);c.r=mix(c.r,texture2D(frame,uv+vec2(texel.x,0.)).r,fringe);c.b=mix(c.b,texture2D(frame,uv-vec2(texel.x,0.)).b,fringe);gl_FragColor=vec4(c*(1.-.09*r),1.);
+ const rt=new T.WebGLRenderTarget(8,8,{minFilter:T.LinearFilter,magFilter:T.LinearFilter});const postScene=new T.Scene(),quadCam=new T.Camera();const post=new T.ShaderMaterial({uniforms:{frame:{value:rt.texture},texel:{value:new T.Vector2()},pitch:{value:3.},radial:{value:radial4},zoom:{value:zoom4}},vertexShader:`varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,0.,1.);}`,fragmentShader:`uniform sampler2D frame;uniform vec2 texel;uniform float pitch,radial,zoom;varying vec2 v;void main(){vec2 p=2.*v-1.;float r=dot(p,p);vec2 uv=clamp(.5+.5*p*(1.+radial*r)/zoom,texel*.5,1.-texel*.5);vec3 c=texture2D(frame,uv).rgb;float fringe=.075*smoothstep(.3,1.7,r);c.r=mix(c.r,texture2D(frame,uv+vec2(texel.x,0.)).r,fringe);c.b=mix(c.b,texture2D(frame,uv-vec2(texel.x,0.)).b,fringe);gl_FragColor=vec4(mix(c,vec3(.016,.032,.066),.038*(1.-smoothstep(.0,.46,dot(c,vec3(.2126,.7152,.0722)))))*(1.-.042*r),1.);
 #include <colorspace_fragment>
- gl_FragColor.rgb*=.971+.029*cos(6.283185*gl_FragCoord.y/pitch);}`});postScene.add(new T.Mesh(new T.PlaneGeometry(2,2),post));let last='';
+ gl_FragColor.rgb*=.989+.011*cos(6.283185*gl_FragCoord.y/pitch);}`});postScene.add(new T.Mesh(new T.PlaneGeometry(2,2),post));let last='';
  function draw(p,idle,L){const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;const home=L.home,span=4.7/home[2],H=span*h/w,pr=Math.min(1,p),turn=smooth(.14,.94,pr); const density = Math.min(devicePixelRatio || 1, 2, 2560 / Math.max(w, h), Math.sqrt(4000000 / (w * h)));
  const width = Math.max(1, Math.round(w * density)), height = Math.max(1, Math.round(h * density));
  const sizeKey = [w, h, width, height].join(',');

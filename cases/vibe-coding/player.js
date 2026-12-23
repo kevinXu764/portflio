@@ -26,15 +26,15 @@ function mountVibePlayer(host, signal) {
       text.append(line);
     }
     copy.textContent = '复制完整提示词';
-    dialog.showModal();
+    if(dialog.showModal)dialog.showModal();else dialog.setAttribute('open','');
     text.scrollTop = 0;
   }
 
-  dialog.querySelector('.vc-close').onclick = () => dialog.close();
+  dialog.querySelector('.vc-close').onclick = () => dialog.close?dialog.close():dialog.removeAttribute('open');
   dialog.onclick = e => {
     if (e.target !== dialog) return;
     const r = dialog.getBoundingClientRect();
-    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dialog.close();
+    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dialog.close?dialog.close():dialog.removeAttribute('open');
   };
   dialog.addEventListener('close', () => {
     if (resume && active && !signal.aborted && !document.hidden) active.play().catch(() => {});
@@ -72,8 +72,8 @@ function mountVibePlayer(host, signal) {
         </header>
         <video controls muted loop playsinline preload="none"></video>
         <div class="vc-caption">
-          <button class="vc-cue"></button>
-          <span>${i === vibeClips.length - 1 ? 'END　/　完' : '向下滚动 ↓'}</span>
+          <button class="vc-retry" hidden>重新加载</button>
+          <span>${i === vibeClips.length - 1 ? '切换作品 ↓' : '向下滚动 ↓'}</span>
         </div>
       </div>`;
     section.querySelector('h2').textContent = clip.name;
@@ -81,15 +81,29 @@ function mountVibePlayer(host, signal) {
     section.querySelector('.vc-prompt').onclick = () => openPrompt(clip);
     const video = section.querySelector('video');
     video.setAttribute('aria-label', clip.cn + '演示视频');
-    const path = 'cases/vibe-coding/' + clip.key;
-    video.poster = path + '.jpg';
-    video.src = path + '.mp4';
-    const cue = section.querySelector('.vc-cue');
-    cue.textContent = '▶  00:' + pad(clip.t) + '　' + clip.label;
-    cue.onclick = () => {
-      video.currentTime = clip.t;
-      video.play().catch(() => {});
-    };
+    video.poster='delivery/'+clip.key+'.webp';
+    const retry=section.querySelector('.vc-retry');
+    let timer,position=0;
+    function loadClip(play){
+      clearTimeout(timer);
+      position=video.currentTime||position;
+      retry.hidden=true;
+      video.src='cases/vibe-coding/'+clip.key+'.mp4';
+      if(play)video.play().catch(()=>{});
+    }
+    function stalled(){
+      clearTimeout(timer);
+      if(active===video)timer=setTimeout(()=>{if(active===video&&video.readyState<3)retry.hidden=false},10000);
+    }
+    video.addEventListener('loadedmetadata',()=>{if(position>0){video.currentTime=position;position=0}});
+    video.addEventListener('waiting',stalled);
+    video.addEventListener('loadstart',stalled);
+    video.addEventListener('error',()=>{if(!signal.aborted)retry.hidden=false});
+    video.addEventListener('canplay',()=>{clearTimeout(timer);retry.hidden=true});
+    signal.addEventListener('abort',()=>clearTimeout(timer),{once:true});
+    retry.onclick=()=>loadClip(true);
+    window.addEventListener('online',()=>{if(!signal.aborted && active===video && !retry.hidden)loadClip(true)},{signal});
+    loadClip(false);
     video.addEventListener('play', () => {
       if (video.paused || signal.aborted) return;
       if (dialog.open || document.hidden) {
@@ -122,11 +136,17 @@ function mountVibePlayer(host, signal) {
     travel += Math.abs(event.deltaY) * (event.deltaMode ? 16 : 1);
     if (moved || travel < 8) return;
     moved = true;
-    const height = videos[0].closest('.vc-stage').offsetHeight;
-    const index = Math.round(scroller.scrollTop / height) + sign;
-    if (videos[index]) {
+    // Include the shared navigation as the final stop, even when shorter than a video.
+    const end = scroller.scrollHeight - scroller.clientHeight;
+    const stops = videos.map(video => video.closest('.vc-stage').getBoundingClientRect().top
+      - scroller.getBoundingClientRect().top + scroller.scrollTop
+      - scroller.querySelector('.toolbar-space').offsetHeight);
+    stops.push(end);
+    const top = sign > 0 ? stops.find(y => y > scroller.scrollTop + 2)
+                         : stops.reverse().find(y => y < scroller.scrollTop - 2);
+    if (top !== undefined) {
       scroller.scrollTo({
-        top:index * height,
+        top:Math.max(0, top),
         behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
       });
     }
@@ -150,7 +170,7 @@ function mountVibePlayer(host, signal) {
       }
     }
     if (scroller.scrollTop <= 1) next = videos[0];
-    else if (scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - 1) next = videos.at(-1);
+    else if (scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - 1) next = videos[videos.length-1];
     if (next === active) return;
     active?.pause();
     active = next;
@@ -170,7 +190,7 @@ function mountVibePlayer(host, signal) {
   signal.addEventListener('abort', () => {
     clearTimeout(resetTimer);
     cancelAnimationFrame(frame);
-    dialog.close();
+    dialog.close?dialog.close():dialog.removeAttribute('open');
     for (const video of videos) {
       video.pause();
       video.removeAttribute('src');

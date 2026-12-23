@@ -1,7 +1,7 @@
 (() => {
   // branch3-lightbox.652y2o/updated/media.js
   var escape = (value) => String(value).replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char]);
-  var previewPath = (src) => src.replace(/\/([^/]+)\.[^.]+$/, "/previews/$1.webp");
+  var previewPath = (src) => src.includes("assets/showcase-pages/") ? src.replace("assets/showcase-pages/","delivery/thumb/") : src.replace(/\/([^/]+)\.[^.]+$/, "/previews/$1.webp");
   var tracked = /* @__PURE__ */ new WeakMap();
   var queued = /* @__PURE__ */ new WeakSet();
   var jobs = [];
@@ -332,7 +332,7 @@ function mountPortfolioReader(page,slug,actions){
  function nextFrame(fn){const id=requestAnimationFrame(t=>{frames.delete(id);if(!dead)fn(t)});frames.add(id);return id}
   // deployments/my-work/releases/v12/media.js
   var escape = (value) => String(value).replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char]);
-  var previewPath = (src) => src.replace(/\/([^/]+)\.[^.]+$/, "/previews/$1.webp");
+  var previewPath = (src) => src.includes("assets/showcase-pages/") ? src.replace("assets/showcase-pages/","delivery/thumb/") : src.replace(/\/([^/]+)\.[^.]+$/, "/previews/$1.webp");
   var tracked = /* @__PURE__ */ new WeakMap();
   var queued = /* @__PURE__ */ new WeakSet();
   var jobs = [];
@@ -454,87 +454,441 @@ function mountPortfolioReader(page,slug,actions){
     mutationWatch((records) => records.forEach((record) => record.addedNodes.forEach(scan))).observe(root, { childList: true, subtree: true });
   }
   const showcasePages = {
-    "zhuozai-ai": [
-        "作品概览",
-        "发现角色",
-        "创建角色",
-        "手机端聊天与收藏",
-        "平板视频通话",
-        "手机视频通话",
-        "桌宠模式",
-        "双人剧场",
-        "共同记忆",
-        "页面展示",
-        "页面展示"
+  "zhuozai-ai": [
+    [
+      "01",
+      "作品概览",
+      "-",
+      "bottom"
     ],
-    "yunong": [
-        "01 雨浓陪诊",
-        "02 三方服务旅程",
-        "03 预约与需求",
-        "04 自动匹配",
-        "05 人工分派",
-        "06 接单与任务",
-        "07 家属服务进度",
-        "08 从记录到轨迹",
-        "09 费用结算",
-        "10 页面展示"
+    [
+      "extra-1",
+      "角色与跨端陪伴",
+      "",
+      "bottom"
     ],
-    "yanshuju": [
-        "01 研数据 · 帮考研学生选学校、比专业",
-        "02 半数受访考生曾多次考虑更换报考目标",
-        "03 择校的三个任务：明确报考条件、比较专业、了解学位类型",
-        "04 从城市、预算或兴趣开始择校",
-        "05 以「想去上海」为例，理清城市和专业哪个更重要",
-        "06 预览 6 万元学费上限会筛掉哪些专业",
-        "07 按院校和院系查找专业，加入对比清单",
-        "08 对比三校设计专业的学费、学制和历年复试线",
-        "09 查看学费出处，核实费用包含哪些项目",
-        "10 用关系图了解学术学位与专业学位的培养差异",
-        "11 在手机上查院校、看备考经验、管理备考日程",
-        "12 页面展示"
+    [
+      "02",
+      "发现角色",
+      "fffaee",
+      "bottom"
     ],
-    "data-visualization": [
-        "数据可视化作品集",
-        "洛杉矶犯罪数据：关联",
-        "洛杉矶犯罪数据：空间与时间",
-        "南京历史人文：历史人物",
-        "南京历史人文：事件与古籍",
-        "国考数据：信息长图",
-        "广彩瓷：纹样与工艺",
-        "广彩瓷：器形与起稿",
-        "考研择校：院校与学科",
-        "考研择校：筛选与对比"
+    [
+      "extra-2",
+      "八位角色的形象设计",
+      "",
+      "bottom"
     ],
-    "game-ui": [
-        "游戏界面设计作品集",
-        "都市角色培养：整屏设计",
-        "都市角色培养：布局与组件",
-        "都市角色培养：技能图标",
-        "赛博废土装备：整屏设计",
-        "赛博废土装备：配置与属性",
-        "赛博废土装备：道具图标"
+    [
+      "03",
+      "创建角色",
+      "f0ebff",
+      "bottom"
+    ],
+    [
+      "04",
+      "手机端聊天与收藏",
+      "efe7fa",
+      "bottom"
+    ],
+    [
+      "05",
+      "平板视频通话",
+      "29233a",
+      "bottom"
+    ],
+    [
+      "06",
+      "手机视频通话",
+      "eee9fa",
+      "bottom"
+    ],
+    [
+      "extra-3",
+      "约定进度与亲密度",
+      "",
+      "bottom"
+    ],
+    [
+      "07",
+      "桌宠模式",
+      "ede9e6",
+      "bottom"
+    ],
+    [
+      "extra-4",
+      "桌宠的三种形态",
+      "",
+      "bottom"
+    ],
+    [
+      "08",
+      "双人剧场",
+      "201f34",
+      "bottom"
+    ],
+    [
+      "09",
+      "共同记忆",
+      "fffaee",
+      "bottom"
+    ],
+    [
+      "extra-5",
+      "色彩与互动组件",
+      "",
+      "bottom"
+    ],
+    [
+      "10",
+      "Web 界面总览",
+      "efedf7",
+      "bottom"
+    ],
+    [
+      "11",
+      "移动端界面总览",
+      "ece8f2",
+      "bottom"
     ]
+  ],
+  "yunong": [
+    [
+      "01",
+      "雨浓陪诊",
+      "e9f7f0",
+      "left"
+    ],
+    [
+      "extra-1",
+      "四个角色的服务需求",
+      "",
+      "bottom"
+    ],
+    [
+      "02",
+      "三方服务旅程",
+      "ffffff",
+      "bottom"
+    ],
+    [
+      "03",
+      "预约与需求",
+      "f3fbf6",
+      "bottom"
+    ],
+    [
+      "04",
+      "自动匹配",
+      "ffffff",
+      "bottom"
+    ],
+    [
+      "extra-2",
+      "家属订单与沟通",
+      "",
+      "bottom"
+    ],
+    [
+      "05",
+      "人工分派",
+      "ffffff",
+      "bottom"
+    ],
+    [
+      "extra-3",
+      "异常调度与改派",
+      "",
+      "bottom"
+    ],
+    [
+      "06",
+      "接单与任务",
+      "f3fbf6",
+      "bottom"
+    ],
+    [
+      "extra-4",
+      "陪诊员的现场任务",
+      "",
+      "bottom"
+    ],
+    [
+      "07",
+      "家属服务进度",
+      "ffffff",
+      "bottom"
+    ],
+    [
+      "08",
+      "从记录到轨迹",
+      "f3fbf6",
+      "bottom"
+    ],
+    [
+      "09",
+      "费用结算",
+      "ffffff",
+      "bottom"
+    ],
+    [
+      "extra-5",
+      "运营工作台",
+      "",
+      "bottom"
+    ],
+    [
+      "extra-6",
+      "人员管理与城市供给",
+      "",
+      "bottom"
+    ],
+    [
+      "extra-7",
+      "服务评价与售后处理",
+      "",
+      "bottom"
+    ],
+    [
+      "10",
+      "页面展示",
+      "ffffff",
+      "top"
+    ]
+  ],
+  "yanshuju": [
+    [
+      "01",
+      "研数据 · 帮考研学生选学校、比专业",
+      "102e66",
+      "bottom"
+    ],
+    [
+      "02",
+      "半数受访考生曾多次考虑更换报考目标",
+      "f9f9f9",
+      "bottom"
+    ],
+    [
+      "extra-1",
+      "用户画像与决策因素",
+      "",
+      "bottom"
+    ],
+    [
+      "03",
+      "择校的三个任务：明确报考条件、比较专业、了解学位类型",
+      "f9f9f9",
+      "bottom"
+    ],
+    [
+      "extra-2",
+      "兴趣探索与条件核对",
+      "",
+      "bottom"
+    ],
+    [
+      "04",
+      "从城市、预算或兴趣开始择校",
+      "edf3fc",
+      "bottom"
+    ],
+    [
+      "05",
+      "以「想去上海」为例，理清城市和专业哪个更重要",
+      "f9f9f9",
+      "bottom"
+    ],
+    [
+      "06",
+      "预览 6 万元学费上限会筛掉哪些专业",
+      "f9f9f9",
+      "bottom"
+    ],
+    [
+      "07",
+      "按院校和院系查找专业，加入对比清单",
+      "edf3fc",
+      "bottom"
+    ],
+    [
+      "extra-3",
+      "六种图表的选择依据",
+      "",
+      "bottom"
+    ],
+    [
+      "08",
+      "对比三校设计专业的学费、学制和历年复试线",
+      "f9f9f9",
+      "bottom"
+    ],
+    [
+      "09",
+      "查看学费出处，核实费用包含哪些项目",
+      "f9f9f9",
+      "bottom"
+    ],
+    [
+      "10",
+      "用关系图了解学术学位与专业学位的培养差异",
+      "102e66",
+      "bottom"
+    ],
+    [
+      "extra-4",
+      "从知识图谱到备考任务",
+      "",
+      "bottom"
+    ],
+    [
+      "11",
+      "在手机上查院校、看备考经验、管理备考日程",
+      "f9f9f9",
+      "bottom"
+    ],
+    [
+      "12",
+      "页面展示",
+      "f8f9fd",
+      "top"
+    ]
+  ],
+  "data-visualization": [
+    "数据可视化作品集",
+    "洛杉矶犯罪数据：关联",
+    "洛杉矶犯罪数据：空间与时间",
+    "南京历史人文：历史人物",
+    "南京历史人文：事件与古籍",
+    "国考数据：信息长图",
+    "广彩瓷：纹样与工艺",
+    "广彩瓷：器形与起稿",
+    "考研择校：院校与学科",
+    "考研择校：筛选与对比"
+  ],
+  "game-ui": [
+    "游戏界面设计作品集",
+    "都市角色培养：整屏设计",
+    "都市角色培养：布局与组件",
+    "都市角色培养：技能图标",
+    "赛博废土装备：整屏设计",
+    "赛博废土装备：配置与属性",
+    "赛博废土装备：道具图标"
+  ]
 };
   function displayPages(host, project) {
     host.classList.add("showcase-pages");
-    host.innerHTML = showcasePages[project.slug].map((title, index) => {
+    host.innerHTML = showcasePages[project.slug].map((item, index, list) => {
       const number = String(index + 1).padStart(2, "0");
-      const src = "assets/showcase-pages/" + project.slug + "/" + number + ".webp";
+      const [file,title,paper,place] = Array.isArray(item) ? item : [number,item,"-"];
+      const src = "assets/showcase-pages/" + project.slug + "/" + file + ".webp";
+      const dark = ["102e66","29233a","201f34"].includes(paper) ||
+        (project.slug==="zhuozai-ai" && file==="extra-3") ||
+        (project.slug==="yanshuju" && file==="extra-2");
+      const folio = paper==="-" ? "" : `<span class="folio ${place}" aria-hidden="true" style="background:${paper ? "#"+paper : "transparent"};color:${dark?"#fff":"#24343c"}">${number} / ${list.length}</span>`;
       return `<div class="media-image" data-image-state="waiting">
         <img data-src="${src}" alt="${escape(project.title + " · " + title)}"
              width="1200" height="900" decoding="async" loading="${index ? "lazy" : "eager"}">
-        <span class="media-status"><span class="media-spinner" aria-hidden="true"></span><span class="media-label">图片加载中</span></span>
+        ${folio}<button class="retry-page" type="button" hidden>重新加载</button><span class="media-status"><span class="media-spinner" aria-hidden="true"></span><span class="media-label">图片加载中</span></span>
       </div>`;
     }).join("");
     const images = [...host.querySelectorAll("img")];
+    const pending=new Map();
     function load(image) {
-      const frame = image.parentElement;
-      frame.dataset.imageState = "loading";
-      frame.setAttribute("aria-busy", "true");
-      image.src = image.dataset.src;
+      const frame=image.parentElement;
+      const full=image.dataset.src || image.dataset.original;
+      if(!full)return;
+      image.dataset.original=full;
       delete image.dataset.src;
-      track(image);
+      const compact=full.replace('assets/showcase-pages/','delivery/screen/');
+      const thumb=full.replace('assets/showcase-pages/','delivery/thumb/');
+      const status=frame.querySelector('.media-label');
+      const retry=frame.querySelector('.retry-page');
+      const token={};
+      pending.set(image,token);
+      let attempt=0;
+      const valid=()=>!dead&&pending.get(image)===token;
+      frame.dataset.imageState='loading';
+      frame.setAttribute('aria-busy','true');
+      retry.hidden=true;
+      status.textContent='图片加载中';
+      image.loading='eager';
+      retry.onclick=()=>load(image);
+      function failed(){
+        if(!valid())return;
+        if(attempt<2 && navigator.onLine!==false){
+          attempt++;
+          setTimeout(()=>request(attempt===1?compact:full),attempt*850);
+          return;
+        }
+        frame.dataset.imageState=image.naturalWidth?'preview':'error';
+        frame.removeAttribute('aria-busy');
+        status.textContent='图片未能完整载入';
+        retry.hidden=false;
+      }
+      function request(url){
+        if(!valid())return;
+        const file=new Image();
+        file.fetchPriority=frame.getBoundingClientRect().top<innerHeight?'high':'low';
+        let settled=false;
+        const timer=setTimeout(()=>{if(valid()&&!settled)retry.hidden=false},12000);
+        file.onerror=()=>{settled=true;clearTimeout(timer);failed()};
+        file.onload=()=>{
+          settled=true; clearTimeout(timer);
+          if(!valid())return;
+          image.src=file.src;
+          frame.dataset.imageState='ready';
+          frame.removeAttribute('aria-busy');
+          retry.hidden=true;
+          pending.delete(image);
+        };
+        file.src=url;
+      }
+      if(!image.naturalWidth)image.src=thumb;
+      const desired=frame.clientWidth*(window.devicePixelRatio||1);
+      request(desired<=1200?compact:full);
     }
+    window.addEventListener('online',()=>{
+      images.forEach(image=>{
+        if(['error','preview','loading'].includes(image.parentElement.dataset.imageState))load(image);
+      });
+    },{signal:life.signal});
+    const list = showcasePages[project.slug];
+    if (Array.isArray(list[0])) {
+      const slot = page.querySelector("#detail-count");
+      const menu = document.createElement("select");
+      menu.setAttribute("aria-label","跳转到作品页");
+      list.forEach(([,title],i) => menu.add(new Option(String(i+1).padStart(2,"0")+"　"+title,i)));
+      const label = document.createElement("span");
+      slot.classList.add("page-picker");
+      slot.replaceChildren(label,menu);
+      function indicate(i) {
+        menu.selectedIndex=i;
+        label.textContent=String(i+1).padStart(2,"0")+" / "+list.length+" ▾";
+      }
+      indicate(0);
+      menu.onchange=()=>{
+        const i=menu.selectedIndex;
+        const target=images[i];
+        if(target.dataset.src) load(target);
+        const gap=page.querySelector(".detail-toolbar").offsetHeight+12;
+        scroller.scrollTop+=target.getBoundingClientRect().top-scroller.getBoundingClientRect().top-gap;
+        indicate(i);
+      };
+      const syncPage=()=>{
+        const mid=scroller.getBoundingClientRect().top+Math.min(scroller.clientHeight*.5, page.querySelector(".detail-toolbar").offsetHeight+images[0].parentElement.clientHeight*.5);
+        const current=images.findIndex(img=>img.parentElement.getBoundingClientRect().bottom>=mid);
+        indicate(current<0 ? images.length-1 : current);
+      };
+      scroller.addEventListener("scroll",syncPage,{signal:life.signal,passive:true});
+      resizeWatch(syncPage).observe(host);
+    }
+    host.addEventListener('click',event=>{
+      const img=event.target;
+      if(img.dataset.original && img.naturalWidth){
+        if(!window.portfolioViewer?.open(img.dataset.original,img.alt,img))window.open(img.dataset.original,'_blank','noopener');
+      }
+    },{signal:life.signal});
     load(images[0]);
     if (!("IntersectionObserver" in window)) {
       images.slice(1).forEach(load);
@@ -543,10 +897,10 @@ function mountPortfolioReader(page,slug,actions){
     const observer = intersectionWatch(entries => {
       for (const entry of entries) {
         if (!entry.isIntersecting) continue;
-        load(entry.target);
+        if(entry.target.dataset.src) load(entry.target);
         observer.unobserve(entry.target);
       }
-    }, {root: scroller, rootMargin: "480px 0px"});
+    }, {root: scroller, rootMargin: "160px 0px"});
     images.slice(1).forEach(image => observer.observe(image));
   }
 

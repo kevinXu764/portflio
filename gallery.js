@@ -1,7 +1,7 @@
 const stage = document.querySelector('.stage');
 const reel = document.querySelector('.reel');
 const cover = document.querySelector('.cover');
-const loadedBox = document.querySelector('.loaded-box');
+let fallbackDisk=null;
 const hint = document.querySelector('.hint');
 const stops = [...document.querySelectorAll('.stop')];
 const disks = [...document.querySelectorAll('.disk')];
@@ -10,23 +10,53 @@ const diskHits = [...document.querySelectorAll('.disk-hit')];
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 let motion = null;
 let fallbackLens=null;
-let graphicsReady=false;
-labelsReady.then(() => {
-  motion = createDiskMotion(stage);
-  motion.renderer.domElement.addEventListener('webglcontextlost', event=>{
-    event.preventDefault();
-    stage.classList.remove('live');
-    motion.renderer.domElement.remove();
-    motion=null;
-    schedulePaint();
+// Keep input and static covers available while the renderer loads.
+let graphicsReady=true;
+function resource(url){
+  return new Promise((resolve,reject)=>{
+    const tag=document.createElement('script');
+    tag.src=url;tag.fetchPriority='auto';
+    tag.onload=resolve;tag.onerror=reject;document.head.appendChild(tag);
   });
-  graphicsReady=true;
-  stage.classList.remove('canvas-fallback','fallback-moving');
-  schedulePaint();
-}).catch(error => {
-  graphicsReady=true;
-  schedulePaint();
-  console.warn('Using the accessible gallery fallback.',error);
+}
+function diskImage(i){
+  const img=disks[i]?.firstElementChild;
+  if(!img || img.getAttribute('src'))return;
+  img.onerror=()=>{img.onerror=null;img.src='disks/cobalt/'+(i+1)+'.webp'};
+  img.src=img.dataset.disk;
+}
+let starting=false;
+async function startScene(){
+  if(motion||starting)return;
+  starting=true;
+  try{
+    if(!window.WebGLRenderingContext&&!window.WebGL2RenderingContext)return useStatic();
+    if(typeof THREE==='undefined') await resource('three.min.js');
+    if(typeof hardware4!=='function') await resource('hardware.js?v=cobalt2');
+    await prepareLabels();
+    motion=createDiskMotion(stage);
+    motion.renderer.domElement.addEventListener('webglcontextlost',e=>{
+      e.preventDefault(); useStatic();
+    });
+    schedulePaint();
+  }catch(err){useStatic()}finally{starting=false}
+}
+function useStatic(){
+  stage.classList.remove('live');
+  stage.classList.add('static-mode');
+  if(!fallbackDisk){
+    fallbackDisk=new Image();
+    fallbackDisk.className='loaded-box';
+    fallbackDisk.alt='';
+    fallbackDisk.src='delivery/disk0.webp';
+    cover.appendChild(fallbackDisk);
+  }
+  if(motion)motion.renderer.domElement.remove();
+  motion=null;diskImage(0);schedulePaint();
+}
+window.addEventListener('online',()=>{
+  disks.forEach((d,i)=>{const img=d.firstElementChild;if(img.complete&&!img.naturalWidth){img.removeAttribute('src');diskImage(i)}});
+  startScene();
 });
 function scrollProgress(height = reel.getBoundingClientRect().height) {
   const progress = reel.scrollTop / height;
@@ -68,6 +98,10 @@ function paint(now){
   hint.inert=exit>.17;
   stage.style.setProperty('--wall-grain',motion? .7+exit*.3 : exit);
   document.getElementById('counter').textContent=(progress<.5?'D':String(Math.round(progress)).padStart(2,'0'))+' / '+String(disks.length).padStart(2,'0');
+  if(!motion && progress>0){
+    const index=Math.max(0,Math.round(progress)-1);
+    for(let n=index;n<index+3;n++)diskImage(n);
+  }
   if(motion){
     const resting=progress===0 && !document.hidden && !reel.inert && !glide && !drag;
     if(resting && !reduceMotion.matches){
@@ -76,14 +110,17 @@ function paint(now){
       idleLift=easeIdle((phase-.13)/.24)*(1-easeIdle((phase-.48)/.30));
       idleTick=setTimeout(schedulePaint,40);
     }else if(progress>=.32){idleStart=0;idleLift=0;}
-    motion.draw(progress,idleLift,layout);
-    stage.classList.add('live');
+    try{motion.draw(progress,idleLift,layout)}catch(err){useStatic();return}
+    if(!stage.classList.contains('live')){
+      stage.classList.remove('static-mode');
+      stage.classList.add('live');
+    }
   }else{
     stage.classList.toggle('fallback-moving',exit>0);
     cover.style.opacity=1;
     cover.style.visibility=exit>=1?'hidden':'visible';
     cover.style.transform='translateY('+exit*105+'%)';
-    loadedBox.style.opacity=Math.max(0,1-exit*4);
+    if(fallbackDisk)fallbackDisk.style.opacity=exit>0?Math.max(0,1-exit*4):'';
   }
   disks.forEach((disk,i)=>{
     const distance=i+1-progress;
@@ -100,6 +137,7 @@ function paint(now){
     hit.hidden=!hittable;
     if(hittable) hit.dataset.slot=slot;
     captions[i].style.opacity=Math.max(0,1-2*Math.abs(distance));
+    captions[i].classList.toggle('in-view',Math.abs(distance)<.12);
     captions[i].inert=Math.abs(distance)>=.5;
   });
   if(graphicsReady && !motion && exit>0 && location.protocol!=='file:'){
@@ -235,6 +273,11 @@ for (const disk of disks) {
   disk.firstElementChild.addEventListener('load', () => { if (!motion) schedulePaint(); });
 }
 window.addEventListener('resize', schedulePaint);
-desktopGallery.addEventListener('change', schedulePaint);
-reduceMotion.addEventListener('change', schedulePaint);
+for(const mq of [desktopGallery,reduceMotion]){
+  if(mq.addEventListener)mq.addEventListener('change',schedulePaint);
+  else mq.addListener(schedulePaint);
+}
+diskImage(0);
+window.galleryReady=true;
+startScene();
 schedulePaint();

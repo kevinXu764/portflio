@@ -5,61 +5,62 @@
 .is-vibe-coding .case-frame {
   margin:0 auto; border:0; background:var(--paper); max-width:none;
 }
-.is-vibe-coding :is(.project-pagination,.detail-footer) { display:none }
-.vibe { color:#223a31; font-size:16px; line-height:1.3 }
+.is-vibe-coding .detail-footer { scroll-snap-align:end }
+.vibe { color:#16253b; font-size:16px; line-height:1.3 }
 .vibe button { padding:0; border:0; background:none; font:inherit; color:inherit; cursor:pointer }
-.vibe button:hover { color:#923b21 }
-.vibe button:focus-visible { outline:2px solid #b24c23; outline-offset:3px }
+.vibe button:hover { color:#193caa }
+.vibe button:focus-visible { outline:2px solid #244fcc; outline-offset:3px }
 .vc-stage {
   --available:calc(100cqh - var(--detail-toolbar-height,48px));
   box-sizing:border-box; min-height:var(--available); display:grid; place-items:center;
   scroll-snap-align:start; scroll-snap-stop:always;
 }
-.vc-frame { width:min(93%, calc((var(--available) - 118px) * 16 / 9)); min-width:0 }
+.vc-frame { width:min(93%, calc((var(--available) - 156px) * 16 / 9)); min-width:0 }
 .vc-heading,.vc-caption,.vc-dialog header,.vc-dialog footer {
   display:flex; gap:16px; align-items:center;
 }
 .vc-heading { min-height:60px }
 .vc-heading h2,.vc-dialog h2,.vc-text h3 { font-weight:400; margin:0; line-height:1.2 }
 .vc-heading h2 { font-size:clamp(24px,2.35cqw,36px); letter-spacing:-.035em }
-.vc-count { color:#f5efd7; background:#30473a; padding:4px 8px; font-size:14px }
-.vc-cn { color:#526351; font-size:17px }
-.vibe .vc-prompt { margin-left:auto; border:1px solid #586d5a; padding:7px 12px; white-space:nowrap }
-.vibe :is(.vc-prompt:hover,.vc-copy) { background:#263e34; color:#fff4d7 }
+.vc-count { color:#ffffff; background:#16253b; padding:4px 8px; font-size:14px }
+.vc-cn { color:#40546d; font-size:17px }
+.vibe .vc-prompt { margin-left:auto; border:1px solid #244fcc; padding:7px 12px; white-space:nowrap }
+.vibe :is(.vc-prompt:hover,.vc-copy) { background:#244fcc; color:#ffffff }
 .vc-frame video {
-  display:block; width:100%; height:auto; aspect-ratio:16/9; background:#16231e;
-  outline:1px solid #21382d; box-shadow:3px 4px #19352d26;
+  display:block; width:100%; height:auto; aspect-ratio:16/9; background:#101b2c;
+  outline:1px solid #213653; box-shadow:3px 4px #16253b26;
 }
-.vc-caption { justify-content:space-between; min-height:46px; color:#536457; font-size:14px }
-.vibe .vc-cue { color:#8d3e24; padding:6px 0; font-size:15px }
-.vc-cue:hover { text-decoration:underline }
+.vc-caption { justify-content:space-between; min-height:46px; color:#415570; font-size:14px }
 .vc-dialog {
   width:min(660px,90vw); max-height:80dvh; padding:0; margin:auto;
-  border:2px solid #263e34; background:#eeeddd; color:#223a31;
-  box-shadow:6px 7px #17291d50; overflow:hidden;
+  border:2px solid #244fcc; background:#f5f8fc; color:#16253b;
+  box-shadow:6px 7px #16253b50; overflow:hidden;
 }
 .vc-dialog[open] { display:flex; flex-direction:column }
-.vc-dialog::backdrop { background:#14261ed1 }
-.vc-dialog header { padding:6px 10px 6px 22px; background:#30473a; color:#f5efd7; justify-content:space-between }
+.vc-dialog::backdrop { background:#101b2cd1 }
+.vc-dialog header { padding:6px 10px 6px 22px; background:#16253b; color:#ffffff; justify-content:space-between }
 .vc-dialog h2 { font-size:19px }
 .vc-dialog .vc-close { width:36px; height:36px; font-size:26px; color:inherit }
-.vc-dialog .vc-close:hover { color:#ffbc86 }
+.vc-dialog .vc-close:hover { color:#ffb68f }
 .vc-text { padding:18px 24px; overflow:auto; overscroll-behavior:contain; scrollbar-width:thin; user-select:text }
 .vc-text p { margin:0 0 12px; font-size:17px; line-height:1.7 }
-.vc-text h3 { margin:20px 0 8px; font-size:19px; color:#8d3e24 }
-.vc-dialog footer { border-top:1px dashed #9ba18c; justify-content:flex-end; padding:12px 22px }
+.vc-text h3 { margin:20px 0 8px; font-size:19px; color:#244fcc }
+.vc-dialog footer { border-top:1px dashed #b9c4d2; justify-content:flex-end; padding:12px 22px }
 .vc-dialog .vc-copy { padding:10px 16px }
-.vc-dialog .vc-copy:hover { background:#883c21; color:#fff }
+.vc-dialog .vc-copy:hover { background:#193caa; color:#fff }
 @container reader (max-width:760px) or (max-height:485px) {
   .vc-heading { flex-wrap:wrap; gap:8px; padding:12px 0 }
   .vc-cn { order:1; width:100%; font-size:15px }
   .vc-heading h2 { font-size:20px }
   .vc-count { padding:3px 5px; font-size:12px }
   .vibe .vc-prompt { padding:6px; font-size:14px }
-  .vc-frame { width:min(92%, max(310px, calc((var(--available) - 130px) * 16 / 9))) }
-  .vc-caption,.vibe .vc-cue { font-size:13px }
+  .vc-frame { width:min(92%, max(310px, calc((var(--available) - 168px) * 16 / 9))) }
+  .vc-caption { font-size:13px }
 }
 @container reader (aspect-ratio < 1) {
   .is-vibe-coding { scroll-snap-type:y proximity }
-  .vc-stage { min-height:0; padding:12px 0; border-bottom:1px solid #a6ae99 }
+  .vc-stage { min-height:0; padding:12px 0; border-bottom:1px solid #b9c4d2 }
 }
+
+.vc-caption span{margin-left:auto}
+.vibe .vc-retry{padding:5px 8px;border:1px solid #9baec9;font-size:13px;color:#244fcc}
