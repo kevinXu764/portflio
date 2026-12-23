@@ -462,6 +462,12 @@ function mountPortfolioReader(page,slug,actions){
       "bottom"
     ],
     [
+      "role",
+      "我的角色与设计职责",
+      "-",
+      "bottom"
+    ],
+    [
       "extra-1",
       "角色与跨端陪伴",
       "",
@@ -558,6 +564,12 @@ function mountPortfolioReader(page,slug,actions){
       "雨浓陪诊",
       "e9f7f0",
       "left"
+    ],
+    [
+      "role",
+      "我的角色与设计职责",
+      "-",
+      "bottom"
     ],
     [
       "extra-1",
@@ -661,6 +673,12 @@ function mountPortfolioReader(page,slug,actions){
       "01",
       "研数据 · 帮考研学生选学校、比专业",
       "102e66",
+      "bottom"
+    ],
+    [
+      "role",
+      "我的角色与设计职责",
+      "-",
       "bottom"
     ],
     [
