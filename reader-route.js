@@ -3,7 +3,7 @@ const readerLayer=document.getElementById('reader-layer'), readerRoot=readerLaye
 const readerCSS=document.createElement('link');readerCSS.rel='stylesheet';readerCSS.href='reader-component.css?v=load3';readerCSS.onerror=window.openBasic;readerRoot.append(readerCSS);
 const vibeCSS=document.createElement('link');
 vibeCSS.rel='stylesheet';
-vibeCSS.href='cases/vibe-coding/player.css?v=simple6';
+vibeCSS.href='cases/vibe-coding/player.css?v=prompt7';
 vibeCSS.onerror=window.openBasic;readerRoot.append(vibeCSS);
 const readerBody=document.createElement('div');readerBody.className='reader-page';readerRoot.append(readerBody);
 const findWork=slug=>works.find(w=>w.slug===slug);let reading='',disposeReader=null,closingTimer=0,requestedReturn='';

@@ -30,7 +30,7 @@
   display:block; width:100%; height:auto; aspect-ratio:16/9; background:#101b2c;
   outline:1px solid #213653; box-shadow:3px 4px #16253b26;
 }
-.vc-caption { justify-content:space-between; min-height:46px; color:#415570; font-size:14px }
+.vc-caption { justify-content:space-between; min-height:60px; color:#415570; font-size:16px }
 .vc-dialog {
   width:min(660px,90vw); max-height:80dvh; padding:0; margin:auto;
   border:2px solid #244fcc; background:#f5f8fc; color:#16253b;
@@ -55,12 +55,11 @@
   .vc-count { padding:3px 5px; font-size:12px }
   .vibe .vc-prompt { padding:6px; font-size:14px }
   .vc-frame { width:min(92%, max(310px, calc((var(--available) - 168px) * 16 / 9))) }
-  .vc-caption { font-size:13px }
+  .vc-caption { min-height:54px; font-size:14px }
 }
 @container reader (aspect-ratio < 1) {
   .is-vibe-coding { scroll-snap-type:y proximity }
   .vc-stage { min-height:0; padding:12px 0; border-bottom:1px solid #b9c4d2 }
 }
 
-.vc-caption span{margin-left:auto}
 .vibe .vc-retry{padding:5px 8px;border:1px solid #9baec9;font-size:13px;color:#244fcc}

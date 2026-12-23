@@ -68,12 +68,11 @@ function mountVibePlayer(host, signal) {
         <header class="vc-heading">
           <span class="vc-count">${pad(i + 1)} / ${pad(vibeClips.length)}</span>
           <h2></h2><span class="vc-cn"></span>
-          <button class="vc-prompt" aria-haspopup="dialog">查看提示词 ↗</button>
         </header>
         <video controls muted loop playsinline preload="none"></video>
         <div class="vc-caption">
           <button class="vc-retry" hidden>重新加载</button>
-          <span>${i === vibeClips.length - 1 ? '切换作品 ↓' : '向下滚动 ↓'}</span>
+          <button class="vc-prompt" aria-haspopup="dialog">查看提示词 ↗</button>
         </div>
       </div>`;
     section.querySelector('h2').textContent = clip.name;
